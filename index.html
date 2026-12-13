@@ -1581,6 +1581,8 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
       if(c.text){
         textEl.style.display = "block";
         phoneEl.style.display = "none";
+        emailEl.style.display = "none";
+        wechatEl.style.display = "none";
         textEl.placeholder = c.ph;
         if(c.tpl){
           // 需求：固定格式模板
@@ -1615,11 +1617,12 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
     var wechat = "";
     if(cat === "biz"){
       phone = phoneEl.value.trim();
-      if(!/^1[3-9]\d{9}$/.test(phone)){ showErr("请填写有效的 11 位手机号"); return; }
       mail = emailEl.value.trim();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ showErr("请填写有效的联系邮箱"); return; }
       wechat = wechatEl.value.trim();
-      if(!/^[A-Za-z][A-Za-z0-9_-]{5,19}$/.test(wechat)){ showErr("请填写有效的微信号（字母开头，6-20 位字母/数字/下划线/减号）"); return; }
+      if(!phone && !mail && !wechat){ showErr("请至少填写一项联系方式（电话 / 邮箱 / 微信）"); return; }
+      if(phone && !/^1[3-9]\d{9}$/.test(phone)){ showErr("请填写有效的 11 位手机号"); return; }
+      if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ showErr("请填写有效的联系邮箱"); return; }
+      if(wechat && !/^[A-Za-z0-9][A-Za-z0-9_-]{5,19}$/.test(wechat) && !/^1[3-9]\d{9}$/.test(wechat)){ showErr("请填写有效的微信号（字母/数字开头，6-20 位字母/数字/下划线/减号；可与手机同号）"); return; }
     }else{
       content = textEl.value.trim();
       if(!content){ showErr("请填写内容"); return; }
