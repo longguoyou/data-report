@@ -110,13 +110,14 @@ body{
 <header class="site-header">
   <span class="hero-badge">📊 宏观数据 · 一屏纵览</span>
   <h1>经济数据集成</h1>
-  <p class="hero-sub">四大经济周期 · 一线城市房价租售比 · 利率政策情景影响，多维度集中查看</p>
+  <p class="hero-sub">四大经济周期 · 一线城市房价租售比 · 利率政策情景 · 金价汇率行情，多维度集中查看</p>
   <div class="hero-note"><span class="note-dot"></span>不定期查看收集<b>【意见反馈】</b>，仅集成有意义的内容</div>
 </header>
 <nav class="tabs">
   <button class="tab-btn active" data-tab="cycle">四大周期</button>
   <button class="tab-btn" data-tab="house">一线城市房价</button>
   <button class="tab-btn" data-tab="rate">加降息</button>
+  <button class="tab-btn" data-tab="market">金价汇率</button>
   <button class="tab-btn" data-tab="feedback">意见反馈</button>
 </nav>
 <main class="main">
@@ -511,6 +512,57 @@ body{
 
 
 </div></section>
+  <section id="panel-market" class="panel">
+<div class="ns-market">
+  <div class="mk-head">
+    <div>
+      <h2>金价 · 汇率行情</h2>
+      <p class="mk-desc">国际现货黄金 · 国内金价折算 · 主要国际货币对，报价随接口刷新</p>
+    </div>
+    <button id="mk-refresh" class="mk-btn">刷新</button>
+  </div>
+  <div class="mk-grid">
+    <div class="mk-card mk-gold">
+      <div class="mk-card-title">国际金价（现货黄金）</div>
+      <div class="mk-big" id="mk-intl">$--</div>
+      <div class="mk-sub" id="mk-intl-g">--</div>
+    </div>
+    <div class="mk-card mk-cngold">
+      <div class="mk-card-title">国内金价（现货折算 · 人民币/克）</div>
+      <div class="mk-big" id="mk-cny">¥--</div>
+      <div class="mk-sub" id="mk-cny-oz">--</div>
+    </div>
+  </div>
+  <div class="mk-grid mk-fx">
+    <div class="mk-card">
+      <div class="mk-card-title">美元 / 人民币</div>
+      <div class="mk-mid" id="mk-usdcny">--</div>
+      <div class="mk-sub" id="mk-usdcny-d">--</div>
+    </div>
+    <div class="mk-card">
+      <div class="mk-card-title">欧元 / 美元</div>
+      <div class="mk-mid" id="mk-eurusd">--</div>
+      <div class="mk-sub" id="mk-eurusd-d">--</div>
+    </div>
+    <div class="mk-card">
+      <div class="mk-card-title">英镑 / 美元</div>
+      <div class="mk-mid" id="mk-gbpusd">--</div>
+      <div class="mk-sub" id="mk-gbpusd-d">--</div>
+    </div>
+    <div class="mk-card">
+      <div class="mk-card-title">美元 / 日元</div>
+      <div class="mk-mid" id="mk-usdjpy">--</div>
+      <div class="mk-sub" id="mk-usdjpy-d">--</div>
+    </div>
+  </div>
+  <div class="mk-stock-head">
+    <h3>主要股市指数</h3>
+    <p class="mk-desc">纳斯达克 · 标普 · 道指 · 上证 · 深证 · 恒生 · 日经 · KOSPI</p>
+  </div>
+  <div id="mk-stocks" class="mk-stock-grid"></div>
+  <div class="mk-foot" id="mk-status">正在加载行情……</div>
+</div>
+</section>
   <section id="panel-feedback" class="panel">
 <div class="ns-feedback">
   <div class="fb-card">
@@ -785,6 +837,41 @@ body{
 .ns-feedback .fb-tip.warn{color:#f59e0b}
 .ns-feedback .fb-err{margin-top:10px;font-size:13px;color:#ef4444}
 @media(max-width:560px){.ns-feedback .fb-card{padding:18px}}
+
+
+.ns-market{max-width:1080px;margin:0 auto}
+.mk-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.mk-head h2{font-size:20px;font-weight:800}
+.mk-desc{color:var(--sub,#94a3b8);font-size:13.5px;margin-top:4px}
+.mk-btn{background:#2563eb;border:1px solid #3b82f6;color:#fff;font-weight:700;padding:10px 22px;border-radius:12px;cursor:pointer;font-family:inherit;transition:.15s}
+.mk-btn:hover{background:#1d4ed8}
+.mk-btn:disabled{opacity:.5;cursor:not-allowed}
+.mk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
+.mk-grid.mk-fx{grid-template-columns:repeat(4,1fr)}
+.mk-card{background:var(--panel,#1e293b);border:1px solid var(--line,#334155);border-radius:18px;padding:20px}
+.mk-card-title{font-size:13px;color:var(--sub,#94a3b8);margin-bottom:10px}
+.mk-big{font-size:30px;font-weight:900;letter-spacing:.5px}
+.mk-mid{font-size:22px;font-weight:800}
+.mk-sub{margin-top:8px;font-size:13px;color:#94a3b8}
+.mk-gold .mk-big{color:#f5b942}
+.mk-cngold .mk-big{color:#fbbf24}
+.mk-foot{margin-top:6px;font-size:12.5px;color:#64748b;line-height:1.6}
+.mk-stock-head{margin:22px 0 14px}
+.mk-stock-head h3{font-size:17px;font-weight:800}
+.mk-stock-head .mk-desc{margin-top:4px}
+.mk-stock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mk-stock{background:var(--panel,#1e293b);border:1px solid var(--line,#334155);border-radius:18px;padding:18px}
+.mk-stock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mk-stock-name{font-size:14px;font-weight:700}
+.mk-stock-region{font-size:12px;color:#94a3b8}
+.mk-stock-pt{font-size:23px;font-weight:800;letter-spacing:.3px}
+.mk-stock-chg{margin-top:6px;font-size:13.5px;font-weight:700}
+.mk-up{color:#ef4444}
+.mk-down{color:#22c55e}
+@media(max-width:860px){.mk-stock-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.mk-stock-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.mk-grid.mk-fx{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.mk-grid{grid-template-columns:1fr}.mk-grid.mk-fx{grid-template-columns:1fr}}
 
 </style>
 
@@ -1691,6 +1778,136 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
   document.querySelectorAll('.tab-btn').forEach(function(btn){
     btn.addEventListener('click', function(){ resetFeedback(); });
   });
+})();
+
+
+// ===== market（金价 / 汇率 / 股指，公开接口 + 静态快照兜底）=====
+(function(){
+  var OZ = 31.1034768;
+  var GOLD_API = "https://api.gold-api.com/price/XAU";
+  var FX_API = "https://www.floatrates.com/daily/usd.json";
+  var TENCENT_API = "https://qt.gtimg.cn/q=";
+  // 接口不可用时的静态快照（2026-12-11/13）
+  var SNAP = {
+    gold: 3731.42, goldTime: "2026-12-13 最近报价",
+    cny: 6.6812, eur: 0.92547, gbp: 0.77298, jpy: 161.33, fxDate: "2026-12-11"
+  };
+  var el = function(id){ return document.getElementById(id); };
+  var state = { busy:false, loaded:false };
+
+  function fmt(n, d){ if(!isFinite(n)) return "--"; return n.toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+  function render(goldUsdOz, fx, source, fxDate, goldTime){
+    var cny = fx.cny, eur = fx.eur, gbp = fx.gbp, jpy = fx.jpy;
+    var cnyPerGram = goldUsdOz * cny / OZ;
+    el("mk-intl").textContent = "$" + fmt(goldUsdOz, 2);
+    el("mk-intl-g").textContent = "约 " + fmt(goldUsdOz / OZ, 2) + " 美元/克";
+    el("mk-cny").textContent = "¥" + fmt(cnyPerGram, 2);
+    el("mk-cny-oz").textContent = "现货黄金折算 · 非品牌金店零售金价";
+    el("mk-usdcny").textContent = "1 USD = " + fmt(cny, 4);
+    el("mk-usdcny-d").textContent = "人民币 · " + fxDate;
+    el("mk-eurusd").textContent = "1 EUR = " + fmt(1 / eur, 4);
+    el("mk-eurusd-d").textContent = "美元 · " + fxDate;
+    el("mk-gbpusd").textContent = "1 GBP = " + fmt(1 / gbp, 4);
+    el("mk-gbpusd-d").textContent = "美元 · " + fxDate;
+    el("mk-usdjpy").textContent = "1 USD = " + fmt(jpy, 2);
+    el("mk-usdjpy-d").textContent = "日元 · " + fxDate;
+    el("mk-status").textContent = source === "live"
+      ? ("报价来源：公开行情接口 · 金价更新：" + goldTime + " · 汇率日期：" + fxDate + "（非交易所逐笔实时，仅供参考）")
+      : "当前接口暂不可用，展示静态快照数据，仅供参考。";
+  }
+
+  function useSnap(){
+    render(SNAP.gold, {cny:SNAP.cny, eur:SNAP.eur, gbp:SNAP.gbp, jpy:SNAP.jpy}, "snap", SNAP.fxDate, SNAP.goldTime);
+  }
+
+  // ===== 主要股市指数（腾讯行情，GBK 解码）=====
+  var INDEX_CFG = [
+    {sym:"s_usIXIC",  name:"纳斯达克", region:"美国",     snap:{pt:23587.96, chg:253.62,  pct:1.09}},
+    {sym:"s_usINX",   name:"标普500",  region:"美国",     snap:{pt:7066.17,  chg:19.60,   pct:0.28}},
+    {sym:"s_usDJI",   name:"道琼斯",   region:"美国",     snap:{pt:48993.88, chg:-154.71, pct:-0.31}},
+    {sym:"s_sh000001",name:"上证指数", region:"中国",     snap:{pt:3629.10,  chg:-23.61,  pct:-0.65}},
+    {sym:"s_sz399001",name:"深证成指", region:"中国",     snap:{pt:10684.36, chg:-110.74, pct:-1.03}},
+    {sym:"gzHSI",     name:"恒生指数", region:"中国·香港", snap:{pt:22227.41, chg:-197.02, pct:-0.88}},
+    {sym:"gzN225",    name:"日经225",  region:"日本",     snap:{pt:57564.39, chg:-2249.65,pct:-3.76}},
+    {sym:"gzKS11",    name:"KOSPI",   region:"韩国",     snap:{pt:5064.32,  chg:-286.77, pct:-5.36}}
+  ];
+
+  function parseQuotes(text){
+    var out = {}, re = /v_([^=]+)="([^"]*)"/g, m;
+    while((m = re.exec(text))){ out[m[1]] = m[2].split("~"); }
+    return out;
+  }
+
+  var stockBox = el("mk-stocks");
+  var stockCards = INDEX_CFG.map(function(c){
+    var box = document.createElement("div");
+    box.className = "mk-stock";
+    box.innerHTML = '<div class="mk-stock-top"><span class="mk-stock-name">' + c.name + '</span><span class="mk-stock-region">' + c.region + '</span></div>'
+      + '<div class="mk-stock-pt"></div><div class="mk-stock-chg"></div>';
+    stockBox.appendChild(box);
+    return {
+      cfg: c,
+      pt: box.querySelector(".mk-stock-pt"),
+      chg: box.querySelector(".mk-stock-chg")
+    };
+  });
+
+  function renderStocks(list){
+    stockCards.forEach(function(it, i){
+      var d = list[i];
+      var up = d.chg >= 0;
+      var cls = up ? "mk-up" : "mk-down";
+      it.pt.className = "mk-stock-pt " + cls;
+      it.chg.className = "mk-stock-chg " + cls;
+      it.pt.textContent = fmt(d.pt, 2);
+      var sign = up ? "+" : "";
+      it.chg.textContent = sign + fmt(d.chg, 2) + "  (" + sign + fmt(d.pct, 2) + "%)";
+    });
+  }
+
+  function loadStocks(){
+    var syms = INDEX_CFG.map(function(c){ return c.sym; });
+    fetch(TENCENT_API + syms.join(","))
+      .then(function(r){ return r.arrayBuffer(); })
+      .then(function(buf){ return new TextDecoder("gbk").decode(buf); })
+      .then(function(text){
+        var data = parseQuotes(text);
+        var list = INDEX_CFG.map(function(c){
+          var f = data[c.sym];
+          if(!f || f.length < 6) return c.snap;
+          return { pt: Number(f[3]), chg: Number(f[4]), pct: Number(f[5]) };
+        });
+        renderStocks(list);
+      })
+      .catch(function(){ renderStocks(INDEX_CFG.map(function(c){ return c.snap; })); });
+  }
+
+  function load(){
+    if(state.busy) return;
+    state.busy = true;
+    var btn = el("mk-refresh");
+    btn.disabled = true;
+    Promise.all([
+      fetch(GOLD_API).then(function(r){ return r.json(); }),
+      fetch(FX_API).then(function(r){ return r.json(); })
+    ]).then(function(arr){
+      var g = arr[0], f = arr[1];
+      var gold = Number(g.price);
+      var fx = {
+        cny: Number(f.cny.rate), eur: Number(f.eur.rate),
+        gbp: Number(f.gbp.rate), jpy: Number(f.jpy.rate)
+      };
+      render(gold, fx, "live", f.cny.date || "", g.updatedAtReadable || "");
+      state.loaded = true;
+    }).catch(function(){ useSnap(); })
+      .finally(function(){ state.busy = false; btn.disabled = false; });
+    loadStocks();
+  }
+
+  el("mk-refresh").addEventListener("click", load);
+  var tab = document.querySelector('.tab-btn[data-tab="market"]');
+  if(tab){ tab.addEventListener("click", function(){ if(!state.loaded) load(); }); }
 })();
 
 </script>
