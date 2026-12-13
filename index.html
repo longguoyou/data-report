@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>经济数据集成</title>
+<title>经济数据集成（意见反馈收集）</title>
 <script>
 
 /*
@@ -83,9 +83,15 @@ body{
   background:linear-gradient(160deg,#0b1120,#0f172a 40%,#111c33);
   color:#e2e8f0;min-height:100vh;line-height:1.55;
 }
-.site-header{max-width:1180px;margin:0 auto;padding:28px 18px 10px}
-.site-header h1{font-size:28px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#60a5fa,#34d399,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.site-header p{margin-top:8px;color:#94a3b8;font-size:14px}
+.site-header{max-width:1180px;margin:0 auto;padding:30px 18px 12px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);border-radius:999px;padding:5px 13px;letter-spacing:.5px}
+.site-header h1{margin-top:14px;font-size:36px;font-weight:900;letter-spacing:1.5px;line-height:1.2;background:linear-gradient(90deg,#60a5fa,#34d399,#c084fc,#60a5fa);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroShine 6s linear infinite}
+@keyframes heroShine{to{background-position:200% center}}
+.site-header .hero-sub{margin-top:10px;color:#94a3b8;font-size:14.5px}
+.hero-note{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#cbd5e1;background:rgba(30,41,59,.6);border:1px solid #334155;border-left:3px solid #34d399;border-radius:12px;padding:9px 15px}
+.hero-note b{color:#34d399;font-weight:700}
+.note-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;flex:none}
+@media(max-width:560px){.site-header h1{font-size:27px}.hero-note{font-size:12.5px}}
 .tabs{max-width:1180px;margin:18px auto 0;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap}
 .tab-btn{
   background:#1e293b;border:1px solid #334155;color:#94a3b8;
@@ -102,8 +108,10 @@ body{
 </head>
 <body>
 <header class="site-header">
+  <span class="hero-badge">📊 宏观数据 · 一屏纵览</span>
   <h1>经济数据集成</h1>
-  <p>四大经济周期 · 一线城市房价租售比 · 利率政策情景影响，三个维度一屏集成查看</p>
+  <p class="hero-sub">四大经济周期 · 一线城市房价租售比 · 利率政策情景影响，多维度集中查看</p>
+  <div class="hero-note"><span class="note-dot"></span>不定期查看收集<b>【意见反馈】</b>，仅集成有意义的内容</div>
 </header>
 <nav class="tabs">
   <button class="tab-btn active" data-tab="cycle">四大周期</button>
