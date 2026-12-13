@@ -1462,6 +1462,41 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
   }
   function clearErr(){ errEl.style.display = "none"; }
   function resetBtn(){ submitBtn.disabled = false; submitBtn.textContent = "提交"; }
+
+  // ===== 合规校验：违规字眼（脏话/辱骂）+ 不合法字符 =====
+  var BAD_WORDS = [
+    "傻逼","二逼","草泥马","脑残","王八蛋","混蛋","婊子","贱货","贱人","畜生",
+    "狗娘养","他妈的","他妈","妈的","去死","死全家","杀全家","滚蛋","操你","草你",
+    "fuck","shit","bitch","asshole","fucking","dumbass"
+  ];
+  // 控制字符 / 不可见非法字符（保留换行 \n、制表符 \t）
+  var ILLEGAL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
+  function findBadWord(v){
+    var lv = v.toLowerCase();
+    for(var i=0;i<BAD_WORDS.length;i++){
+      if(lv.indexOf(BAD_WORDS[i].toLowerCase()) >= 0) return BAD_WORDS[i];
+    }
+    return null;
+  }
+  // 返回校验提示文案，通过返回 null
+  function validateText(v){
+    if(ILLEGAL_RE.test(v)) return "包含不合法字符（控制字符/乱码），请删除后再提交";
+    var bad = findBadWord(v);
+    if(bad) return "内容包含违规字眼，请文明表达后再提交";
+    return null;
+  }
+  // 需求固定格式：三段必须齐全且每段冒号后有内容
+  function checkDemand(v){
+    var need = ["为什么这么想：", "用于何处：", "解决什么痛点："];
+    var lines = v.split("\n");
+    for(var i=0;i<need.length;i++){
+      var lab = need[i];
+      var line = lines.filter(function(l){ return l.indexOf(lab) === 0; })[0];
+      if(!line) return "请按固定格式填写，包含：为什么这么想、用于何处、解决什么痛点";
+      if(!line.slice(lab.length).trim()) return "请在「" + lab + "」后补充具体内容";
+    }
+    return null;
+  }
   function goHome(){
     setTimeout(function(){
       tipEl.style.display = "none";
@@ -1496,9 +1531,10 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
   });
 
   // 类型切换：建议/需求 → 多行文本；商务合作 → 手机号
+  var DEMAND_TPL = "为什么这么想：\n用于何处：\n解决什么痛点：";
   var CFG = {
     suggest: {label:"建议内容", text:true,  ph:"请写下你的建议……"},
-    demand:  {label:"需求描述", text:true,  ph:"示例：为什么这么想？用于何处？想解决什么痛点问题？"},
+    demand:  {label:"需求描述", text:true,  ph:"按固定格式逐项填写：为什么这么想 / 用于何处 / 解决什么痛点", tpl:DEMAND_TPL},
     biz:     {label:"联系电话", text:false, ph:"请留下有效手机号（11 位）"}
   };
   document.querySelectorAll('input[name="fb-category"]').forEach(function(rd){
@@ -1509,6 +1545,7 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
         textEl.style.display = "block";
         phoneEl.style.display = "none";
         textEl.placeholder = c.ph;
+        if(c.tpl && !textEl.value.trim()){ textEl.value = c.tpl; }
       }else{
         textEl.style.display = "none";
         phoneEl.style.display = "block";
@@ -1524,6 +1561,8 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
     var cat = category();
     var name = nameEl.value.trim();
     if(!name){ showErr(idv === "insider" ? "请输入真实姓名" : "请输入姓氏"); return; }
+    var nameBad = validateText(name);
+    if(nameBad){ showErr("姓名/姓氏" + nameBad.replace("内容包含","包含")); return; }
 
     var content = "";
     var phone = "";
@@ -1533,6 +1572,12 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
     }else{
       content = textEl.value.trim();
       if(!content){ showErr("请填写内容"); return; }
+      var cBad = validateText(content);
+      if(cBad){ showErr(cBad); return; }
+      if(cat === "demand"){
+        var dBad = checkDemand(content);
+        if(dBad){ showErr(dBad); return; }
+      }
     }
 
     var catText = cat === "suggest" ? "建议" : cat === "demand" ? "需求" : "商务合作";
