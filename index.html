@@ -1470,6 +1470,24 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
   }
   function clearErr(){ errEl.style.display = "none"; }
   function resetBtn(){ submitBtn.disabled = false; submitBtn.textContent = "提交"; }
+  // 切 Tab 时把反馈表单全部置空并恢复默认选项
+  function resetFeedback(){
+    nameEl.value = "";
+    textEl.value = "";
+    phoneEl.value = "";
+    var ins = document.querySelector('input[name="fb-identity"][value="insider"]');
+    if(ins) ins.checked = true;
+    var sug = document.querySelector('input[name="fb-category"][value="suggest"]');
+    if(sug) sug.checked = true;
+    labelEl.textContent = CFG.suggest.label;
+    textEl.style.display = "block";
+    phoneEl.style.display = "none";
+    textEl.placeholder = CFG.suggest.ph;
+    errEl.style.display = "none";
+    tipEl.style.display = "none";
+    tipEl.classList.remove("warn");
+    resetBtn();
+  }
 
   // ===== 合规校验：违规字眼（脏话/辱骂）+ 不合法字符 =====
   var BAD_WORDS = [
@@ -1641,6 +1659,11 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
       // 网络异常 / 跨域拦截：降级邮件客户端
       fallbackMailto(body, subject);
     });
+  });
+
+  // 任意 Tab 切换时，重置反馈表单
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ resetFeedback(); });
   });
 })();
 
