@@ -1448,9 +1448,11 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
 
 // ===== feedback（FormSubmit 浏览器直连发信，失败降级邮件客户端）=====
 (function(){
-  // 表单转发服务：FormSubmit AJAX（跨域直连，无需后端），收件邮箱 281393935@qq.com
+  // FormSubmit 随机别名（方案 A）：前端不暴露原始收件邮箱，邮件由别名转发到已验证邮箱
+  var FORM_ALIAS = "0c41f1f71556d2d6209139cc46d7e9b0";
+  var API_URL = "https://formsubmit.co/ajax/" + FORM_ALIAS;
+  // 仅在第三方通道失败、降级邮件客户端兜底时使用原始邮箱
   var MAIL_TO = "281393935@qq.com";
-  var API_URL = "https://formsubmit.co/ajax/" + MAIL_TO;
 
   var nameEl = document.getElementById("fb-name");
   var phoneEl = document.getElementById("fb-phone");
