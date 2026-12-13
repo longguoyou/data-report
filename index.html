@@ -539,6 +539,8 @@ body{
       <label class="fb-label" id="fb-content-label">建议内容</label>
       <textarea id="fb-text" class="fb-textarea" rows="5" placeholder="请写下你的建议……"></textarea>
       <input type="tel" id="fb-phone" class="fb-input" style="display:none" placeholder="请留下有效手机号（11 位）" maxlength="11" autocomplete="tel">
+      <input type="email" id="fb-email" class="fb-input" style="display:none" placeholder="请留下联系邮箱" autocomplete="email">
+      <input type="text" id="fb-wechat" class="fb-input" style="display:none" placeholder="请留下微信号" maxlength="30" autocomplete="off">
     </div>
 
     <button id="fb-submit" class="fb-submit">提交</button>
@@ -772,6 +774,7 @@ body{
 .ns-feedback .fb-opt{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--txt,#e2e8f0);cursor:pointer}
 .ns-feedback .fb-opt input{accent-color:#2563eb;width:15px;height:15px}
 .ns-feedback .fb-input{width:100%;background:#0b1220;border:1px solid var(--line,#334155);border-radius:12px;padding:11px 14px;color:var(--txt,#e2e8f0);font-size:14.5px;font-family:inherit}
+.ns-feedback .fb-input + .fb-input{margin-top:10px}
 .ns-feedback .fb-input::placeholder{color:#64748b}
 .ns-feedback .fb-textarea{width:100%;background:#0b1220;border:1px solid var(--line,#334155);border-radius:12px;padding:12px 14px;color:var(--txt,#e2e8f0);font-size:14.5px;font-family:inherit;resize:vertical;line-height:1.6}
 .ns-feedback .fb-textarea::placeholder{color:#64748b}
@@ -1456,6 +1459,8 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
 
   var nameEl = document.getElementById("fb-name");
   var phoneEl = document.getElementById("fb-phone");
+  var emailEl = document.getElementById("fb-email");
+  var wechatEl = document.getElementById("fb-wechat");
   var textEl = document.getElementById("fb-text");
   var labelEl = document.getElementById("fb-content-label");
   var submitBtn = document.getElementById("fb-submit");
@@ -1477,6 +1482,8 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
     nameEl.value = "";
     textEl.value = "";
     phoneEl.value = "";
+    emailEl.value = "";
+    wechatEl.value = "";
     var ins = document.querySelector('input[name="fb-identity"][value="insider"]');
     if(ins) ins.checked = true;
     var sug = document.querySelector('input[name="fb-category"][value="suggest"]');
@@ -1484,6 +1491,8 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
     labelEl.textContent = CFG.suggest.label;
     textEl.style.display = "block";
     phoneEl.style.display = "none";
+    emailEl.style.display = "none";
+    wechatEl.style.display = "none";
     textEl.placeholder = CFG.suggest.ph;
     errEl.style.display = "none";
     tipEl.style.display = "none";
@@ -1563,7 +1572,7 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
   var CFG = {
     suggest: {label:"建议内容", text:true,  ph:"请写下你的建议……"},
     demand:  {label:"需求描述", text:true,  ph:"按固定格式逐项填写：为什么这么想 / 用于何处 / 解决什么痛点", tpl:DEMAND_TPL},
-    biz:     {label:"联系电话", text:false, ph:"请留下有效手机号（11 位）"}
+    biz:     {label:"商务联系方式", text:false, ph:"请留下有效手机号（11 位）"}
   };
   document.querySelectorAll('input[name="fb-category"]').forEach(function(rd){
     rd.addEventListener("change", function(){
@@ -1583,6 +1592,8 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
       }else{
         textEl.style.display = "none";
         phoneEl.style.display = "block";
+        emailEl.style.display = "block";
+        wechatEl.style.display = "block";
         phoneEl.placeholder = c.ph;
       }
       clearErr();
@@ -1600,9 +1611,15 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
 
     var content = "";
     var phone = "";
+    var mail = "";
+    var wechat = "";
     if(cat === "biz"){
       phone = phoneEl.value.trim();
       if(!/^1[3-9]\d{9}$/.test(phone)){ showErr("请填写有效的 11 位手机号"); return; }
+      mail = emailEl.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ showErr("请填写有效的联系邮箱"); return; }
+      wechat = wechatEl.value.trim();
+      if(!/^[A-Za-z][A-Za-z0-9_-]{5,19}$/.test(wechat)){ showErr("请填写有效的微信号（字母开头，6-20 位字母/数字/下划线/减号）"); return; }
     }else{
       content = textEl.value.trim();
       if(!content){ showErr("请填写内容"); return; }
@@ -1623,17 +1640,21 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
       "类型：" + catText
     ];
     if(phone) lines.push("联系电话：" + phone);
+    if(mail) lines.push("联系邮箱：" + mail);
+    if(wechat) lines.push("微信号：" + wechat);
     if(content) lines.push("内容：" + content);
     var body = lines.join("\n");
     var payload = {
       name: name,
-      email: "",
+      email: mail,
       _subject: subject,
       message: body,
       "身份": idText,
       "姓名/姓氏": name,
       "类型": catText,
       "联系电话": phone,
+      "联系邮箱": mail,
+      "微信号": wechat,
       _captcha: "false"
     };
 
