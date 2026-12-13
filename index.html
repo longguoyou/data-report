@@ -1545,7 +1545,13 @@ window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();
         textEl.style.display = "block";
         phoneEl.style.display = "none";
         textEl.placeholder = c.ph;
-        if(c.tpl && !textEl.value.trim()){ textEl.value = c.tpl; }
+        if(c.tpl){
+          // 需求：固定格式模板
+          if(!textEl.value.trim()){ textEl.value = c.tpl; }
+        }else{
+          // 建议：留空，不带需求模板
+          textEl.value = "";
+        }
       }else{
         textEl.style.display = "none";
         phoneEl.style.display = "block";
