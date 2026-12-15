@@ -1,1279 +1,2656 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>经济数据集成（意见反馈收集）</title>
-<link rel="icon" href="favicon.ico?v=3" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=3">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230f172a%27%2F%3E%3Crect%20x%3D%2712%27%20y%3D%2735%27%20width%3D%2710%27%20height%3D%2717%27%20rx%3D%272.5%27%20fill%3D%27%2360a5fa%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2724%27%20width%3D%2710%27%20height%3D%2728%27%20rx%3D%272.5%27%20fill%3D%27%2334d399%27%2F%3E%3Crect%20x%3D%2742%27%20y%3D%2713%27%20width%3D%2710%27%20height%3D%2739%27%20rx%3D%272.5%27%20fill%3D%27%23c084fc%27%2F%3E%3C%2Fsvg%3E">
-<script src="assets/echarts.min.js"></script>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
-<style>
-:root{
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>经济数据集成（意见反馈收集）</title>
+  <link rel="icon" href="favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230f172a%27%2F%3E%3Crect%20x%3D%2712%27%20y%3D%2735%27%20width%3D%2710%27%20height%3D%2717%27%20rx%3D%272.5%27%20fill%3D%27%2360a5fa%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2724%27%20width%3D%2710%27%20height%3D%2728%27%20rx%3D%272.5%27%20fill%3D%27%2334d399%27%2F%3E%3Crect%20x%3D%2742%27%20y%3D%2713%27%20width%3D%2710%27%20height%3D%2739%27%20rx%3D%272.5%27%20fill%3D%27%23c084fc%27%2F%3E%3C%2Fsvg%3E">
+  <script src="assets/echarts.min.js"></script>
+  <link rel="stylesheet"
+    href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+  <style>
+    :root {
 
-    --bg:#0b1020;
-    --panel:#141b30;
-    --line:#26314f;
-    --text:#e8edf7;
-    --muted:#8b97b5;
-    --kitchin:#38bdf8;
-    --juglar:#34d399;
-    --kuznets:#fbbf24;
-    --kontrad:#c084fc;
-  
+      --bg: #0b1020;
+      --panel: #141b30;
+      --line: #26314f;
+      --text: #e8edf7;
+      --muted: #8b97b5;
+      --kitchin: #38bdf8;
+      --juglar: #34d399;
+      --kuznets: #fbbf24;
+      --kontrad: #c084fc;
 
-    --bg:#0f172a; --panel:#1e293b; --panel2:#273449; --line:#334155;
-    --txt:#e2e8f0; --sub:#94a3b8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
-    --bj:#e05656; --sh:#3b82f6; --gz:#22c55e; --sz:#f97316;
-  
 
-    --bg:#0f172a; --card:#1e293b; --card2:#16213a; --text:#e2e8f0;
-    --sub:#94a3b8; --line:#334155; --up:#22c55e; --down:#ef4444; --flat:#94a3b8;
-  
-}
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel2: #273449;
+      --line: #334155;
+      --txt: #e2e8f0;
+      --sub: #94a3b8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --bj: #e05656;
+      --sh: #3b82f6;
+      --gz: #22c55e;
+      --sz: #f97316;
 
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  background:linear-gradient(160deg,#0b1120,#0f172a 40%,#111c33);
-  color:#e2e8f0;min-height:100vh;line-height:1.55;
-}
-.site-header{max-width:1180px;margin:0 auto;padding:30px 18px 12px}
-.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);border-radius:999px;padding:5px 13px;letter-spacing:.5px}
-.site-header h1{margin-top:14px;font-size:36px;font-weight:900;letter-spacing:1.5px;line-height:1.2;background:linear-gradient(90deg,#60a5fa,#34d399,#c084fc,#60a5fa);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroShine 6s linear infinite}
-@keyframes heroShine{to{background-position:200% center}}
-.site-header .hero-sub{margin-top:10px;color:#94a3b8;font-size:14.5px}
-.hero-note{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#cbd5e1;background:rgba(30,41,59,.6);border:1px solid #334155;border-left:3px solid #34d399;border-radius:12px;padding:9px 15px}
-.hero-note b{color:#34d399;font-weight:700}
-.note-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;flex:none}
-@media(max-width:560px){.site-header h1{font-size:27px}.hero-note{font-size:12.5px}}
-.tabs{max-width:1180px;margin:18px auto 0;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap}
-.tab-btn{
-  background:#1e293b;border:1px solid #334155;color:#94a3b8;
-  padding:10px 20px;border-radius:12px;font-size:14.5px;cursor:pointer;
-  font-family:inherit;transition:.15s;
-}
-.tab-btn:hover{background:#273449;color:#e2e8f0}
-.tab-btn.active{background:#2563eb;border-color:#3b82f6;color:#fff;font-weight:700}
-.main{max-width:1180px;margin:0 auto;padding:18px}
-.panel{display:none}
-.panel.active{display:block}
 
-</style>
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #16213a;
+      --text: #e2e8f0;
+      --sub: #94a3b8;
+      --line: #334155;
+      --up: #22c55e;
+      --down: #ef4444;
+      --flat: #94a3b8;
+
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: linear-gradient(160deg, #0b1120, #0f172a 40%, #111c33);
+      color: #e2e8f0;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .site-header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 30px 18px 12px
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, .12);
+      border: 1px solid rgba(56, 189, 248, .28);
+      border-radius: 999px;
+      padding: 5px 13px;
+      letter-spacing: .5px
+    }
+
+    .site-header h1 {
+      margin-top: 14px;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #60a5fa, #34d399, #c084fc, #60a5fa);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: heroShine 6s linear infinite
+    }
+
+    @keyframes heroShine {
+      to {
+        background-position: 200% center
+      }
+    }
+
+    .site-header .hero-sub {
+      margin-top: 10px;
+      color: #94a3b8;
+      font-size: 14.5px
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, .6);
+      border: 1px solid #334155;
+      border-left: 3px solid #34d399;
+      border-radius: 12px;
+      padding: 9px 15px
+    }
+
+    .hero-note b {
+      color: #34d399;
+      font-weight: 700
+    }
+
+    .note-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      flex: none
+    }
+
+    @media(max-width:560px) {
+      .site-header h1 {
+        font-size: 27px
+      }
+
+      .hero-note {
+        font-size: 12.5px
+      }
+    }
+
+    .tabs {
+      max-width: 1180px;
+      margin: 18px auto 0;
+      padding: 0 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .tab-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .15s;
+    }
+
+    .tab-btn:hover {
+      background: #273449;
+      color: #e2e8f0
+    }
+
+    .tab-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+      font-weight: 700
+    }
+
+    .main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px
+    }
+
+    .panel {
+      display: none
+    }
+
+    .panel.active {
+      display: block
+    }
+  </style>
 </head>
+
 <body>
-<header class="site-header">
-  <span class="hero-badge">📊 宏观数据 · 一屏纵览</span>
-  <h1>经济数据集成</h1>
-  <p class="hero-sub">四大经济周期 · 一线城市房价租售比 · 利率政策情景 · 金价汇率行情，多维度集中查看</p>
-  <div class="hero-note"><span class="note-dot"></span>不定期查看收集<b>【意见反馈】</b>，仅集成有意义的内容</div>
-</header>
-<nav class="tabs">
-  <button class="tab-btn active" data-tab="cycle">四大周期</button>
-  <button class="tab-btn" data-tab="house">一线城市房价</button>
-  <button class="tab-btn" data-tab="rate">加降息</button>
-  <button class="tab-btn" data-tab="market">金价汇率</button>
-  <button class="tab-btn" data-tab="feedback">意见反馈</button>
-</nav>
-<main class="main">
-  <section id="panel-cycle" class="panel active"><div class="ns-cycle">
-
-<div class="wrap">
-  <header>
-    <h1>四大经济周期 · 叠加动态图</h1>
-    <p>白色实线为固定的「当前时间线」，对应 2026 年，标出四个周期的现状位置；蓝色虚线为可拖动时间线，按住左右拖动（按年定位），查看任意年份各周期所处的阶段与走向。</p>
+  <header class="site-header">
+    <span class="hero-badge">📊 宏观数据 · 一屏纵览</span>
+    <h1>经济数据集成</h1>
+    <p class="hero-sub">四大经济周期 · 一线城市房价租售比 · 利率政策情景 · 金价汇率行情，多维度集中查看</p>
+    <div class="hero-note"><span class="note-dot"></span>不定期查看收集<b>【意见反馈】</b>，仅集成有意义的内容</div>
   </header>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="cycle">四大周期</button>
+    <button class="tab-btn" data-tab="house">一线城市房价</button>
+    <button class="tab-btn" data-tab="rate">加降息</button>
+    <button class="tab-btn" data-tab="market">金价汇率</button>
+    <!-- <button class="tab-btn" data-tab="feedback">意见反馈</button> -->
+  </nav>
+  <main class="main">
+    <section id="panel-cycle" class="panel active">
+      <div class="ns-cycle">
 
-  <div class="stage">
-    <div class="canvas-box">
-      <canvas id="c-chart" class="grab"></canvas>
-    </div>
-    <div class="legend-note">
-      <span><i class="key solid"></i> 当前时间线（2026 · 固定）</span>
-      <span><i class="key dash"></i> 可拖动时间线（按住左右拖动）</span>
-    </div>
-    <div class="controls">
-      <button class="btn primary" id="c-playBtn">暂停</button>
-      <button class="btn" id="c-resetBtn">回到 2026</button>
-      <label class="speed">速度
-        <input type="range" id="c-speed" min="0.3" max="3" step="0.1" value="1">
-      </label>
-      <div class="clock">拖动线 <b id="c-clock">2026年</b> ｜ 当前线固定 <b>2026年</b></div>
-    </div>
-  </div>
+        <div class="wrap">
+          <header>
+            <h1>四大经济周期 · 叠加动态图</h1>
+            <p>白色实线为固定的「当前时间线」，对应 2026 年，标出四个周期的现状位置；蓝色虚线为可拖动时间线，按住左右拖动（按年定位），查看任意年份各周期所处的阶段与走向。</p>
+          </header>
 
-  <div class="legend" id="c-legend"></div>
-</div>
+          <div class="stage">
+            <div class="canvas-box">
+              <canvas id="c-chart" class="grab"></canvas>
+            </div>
+            <div class="legend-note">
+              <span><i class="key solid"></i> 当前时间线（2026 · 固定）</span>
+              <span><i class="key dash"></i> 可拖动时间线（按住左右拖动）</span>
+            </div>
+            <div class="controls">
+              <button class="btn primary" id="c-playBtn">暂停</button>
+              <button class="btn" id="c-resetBtn">回到 2026</button>
+              <label class="speed">速度
+                <input type="range" id="c-speed" min="0.3" max="3" step="0.1" value="1">
+              </label>
+              <div class="clock">拖动线 <b id="c-clock">2026年</b> ｜ 当前线固定 <b>2026年</b></div>
+            </div>
+          </div>
 
-
-
-</div></section>
-  <section id="panel-house" class="panel"><div class="ns-house">
-
-<div class="wrap">
-
-  <header>
-    <h1>四大一线城市房价 · 租售比与租金回报率时间线</h1>
-    <p>北京 · 上海 · 广州 · 深圳 ｜ 年度维度 2019–2025 ｜ 拖动时间线或点击年份节点查看各年指标与合理性判断</p>
-    <div class="meta">
-      <span class="chip">口径：二手住宅综合均价</span>
-      <span class="chip">房价单位：<b>元/㎡</b></span>
-      <span class="chip">租金单位：<b>元/㎡·月</b></span>
-      <span class="chip">数据更新：<b>2025 年度</b></span>
-    </div>
-  </header>
-
-  <!-- 公式与合理区间 -->
-  <section class="formulas">
-    <div class="fcard">
-      <h3>① 租售比（房价相对租金的倍数）</h3>
-      <div class="formula">租售比 = 房价(元/㎡) ÷ 月租金(元/㎡·月)</div>
-      <div class="range">合理区间：<span class="tag-ok">200 – 300 个月</span>（约 17–25 年收回租金成本）；&gt;300 表示房价相对租金偏高。</div>
-    </div>
-    <div class="fcard">
-      <h3>② 租金回报率（年租金 / 房价）</h3>
-      <div class="formula">回报率 = 月租金 × 12 ÷ 房屋总价</div>
-      <div class="range">合理区间：<span class="tag-ok">2.5% – 3.0%</span>；&lt;2.5% 表示出租收益偏低。</div>
-    </div>
-  </section>
-
-  <div class="note">
-    <b>口径换算提示：</b>两项指标存在恒等关系 —— 租售比(月) = 1200 ÷ 回报率(%)。严格换算下，200–300 个月对应回报率约 <b>4.0%–6.0%</b>，而 2.5%–3.0% 对应约 <b>400–480 个月</b>；题设两组合理区间口径并不完全闭合。本页按题设标准<b>并列展示、分别判定</b>，不强行统一。
-  </div>
-
-  <!-- 时间线 -->
-  <section class="timeline">
-    <div class="tl-top">
-      <div class="tl-year" id="h-tlYear">2025<small>当前所选年份</small></div>
-      <div class="nav-btns">
-        <button id="h-prevBtn" aria-label="上一年">‹</button>
-        <button id="h-nextBtn" aria-label="下一年">›</button>
-      </div>
-    </div>
-
-    <div class="track">
-      <div class="rail"></div>
-      <div class="fill" id="h-fill"></div>
-      <div class="nodes" id="h-nodes"></div>
-    </div>
-    <input type="range" id="h-slider" min="0" max="6" step="1" value="6">
-  </section>
-
-  <!-- 城市卡片 -->
-  <section class="grid" id="h-cards"></section>
-
-  <!-- 趋势图 -->
-  <section class="chart-box">
-    <div class="chart-head">
-      <h3 id="h-chartTitle">租金回报率走势（%）</h3>
-      <div class="seg">
-        <button id="h-segRet" class="active">回报率</button>
-        <button id="h-segRatio">租售比</button>
-      </div>
-    </div>
-    <svg id="h-chart" viewBox="0 0 1000 380" role="img"></svg>
-    <div class="legend" id="h-legend"></div>
-  </section>
-
-  <!-- 达标所需跌幅 -->
-  <section class="chart-box">
-    <div class="chart-head">
-      <h3 id="h-dropTitle">降至合理区间所需房价跌幅（租金不变）</h3>
-      <div class="seg" id="h-dropSeg">
-        <button data-k="r25" class="active">回报率2.5%</button>
-        <button data-k="r30">回报率3.0%</button>
-        <button data-k="s300">租售比300月</button>
-        <button data-k="s200">租售比200月</button>
-      </div>
-    </div>
-    <div class="drop-bars" id="h-dropBars"></div>
-    <div class="tgt-sub" id="h-dropNote" style="margin-top:12px"></div>
-  </section>
-
-  <!-- 分析结论 -->
-  <section class="analysis">
-    <h3>分析结论</h3>
-    <ul id="h-analysisList"></ul>
-  </section>
-
-  <div class="src">
-    <b>数据来源与说明：</b>房价与租金水平参考国家统计局 70 城价格指数、地方统计局/房地产主管部门公开成交均价，以及中指研究院、安居客、克而瑞、世联评估、开源证券、NIFD 等公开租赁与回报报告交叉整理；租金由回报率与房价按公式反推，保证指标自洽。官方部门逐城发布的多为价格指数与成交均价，租金回报率无官方年度序列，下表数值为机构口径综合测算，用于趋势与相对水平参考，不同机构口径存在差异，不构成投资建议。
-  </div>
-
-</div>
-
-
-
-</div></section>
-  <section id="panel-rate" class="panel"><div class="ns-rate">
-
-<div class="wrap">
-  <header>
-    <h1>利率政策框架 · 外部冲击叠加国内三情景板块影响</h1>
-    <p>链路：<span style="color:#60a5fa">美联储利率变动</span> → <span style="color:#f59e0b">汇率与资本流动</span> → <span style="color:#c084fc">国内政策权衡（加息 / 降息 / 不变）</span> → 债市、股市、房地产、出口、消费。评分为理论传导方向强度（−2 利空强 → +2 利好强，0 中性），不构成投资建议。</p>
-    <div class="legend-note">
-      <span><i class="dot" style="background:var(--down)"></i>利空 / 承压</span>
-      <span><i class="dot" style="background:var(--flat)"></i>中性</span>
-      <span><i class="dot" style="background:var(--up)"></i>利好 / 支撑</span>
-    </div>
-  </header>
-
-  <div class="grid">
-    <!-- 图1：雷达图 -->
-    <div class="card">
-      <h2>图一 · 影响强度雷达图</h2>
-      <div class="desc">三种利率情景在五个板块上的利好/利空轮廓，面积越大代表影响越强。</div>
-      <div id="r-radar" class="chart"></div>
-    </div>
-
-    <!-- 图2：分组柱状图 -->
-    <div class="card">
-      <h2>图二 · 分板块影响柱状图</h2>
-      <div class="desc">每个板块并列三根柱：加息（红）、降息（绿）、不变（灰），柱高为方向强度。</div>
-      <div id="r-bar" class="chart"></div>
-    </div>
-
-    <!-- 图3：热力图 -->
-    <div class="card full">
-      <h2>图三 · 情景 × 板块 影响热力图</h2>
-      <div class="desc">颜色越红代表利空越强，越绿代表利好越强；灰色为中性。单元格内标注方向与强度。</div>
-      <div id="r-heat" class="chart tall"></div>
-    </div>
-
-    <!-- 外部叠加层：美联储 → 汇率 → 国内权衡 -->
-    <div class="card full">
-      <h2>图四 · 外部叠加层：美联储利率 → 汇率 → 国内权衡</h2>
-      <div class="desc">外部冲击先经过美元/美债与人民币汇率、资本流动传导，再落到国内货币政策的三种权衡选择；最终才作用于下方五大板块。</div>
-      <div class="chain">
-        <div class="chain-head">
-          <div>美联储动作（外部）</div><div></div>
-          <div>汇率 · 资本流动</div><div></div>
-          <div>国内政策权衡</div>
+          <div class="legend" id="c-legend"></div>
         </div>
 
-        <!-- 美联储加息 -->
-        <div class="chain-row">
-          <div class="chain-box">
-            <span class="pill p-fed">美联储加息</span>
-            <h4 style="color:var(--down)">收紧 · 25bp 或鹰派</h4>
-            <ul>
-              <li>美债收益率上行</li>
-              <li>美元指数走强</li>
-              <li>中美利差收窄/倒挂加深</li>
-            </ul>
-          </div>
-          <div class="arrow">→</div>
-          <div class="chain-box">
-            <span class="pill p-fx">汇率压力</span>
-            <h4>人民币贬值 · 资本外流</h4>
-            <ul>
-              <li>本币贬值压力上升</li>
-              <li>外资流出、外储承压</li>
-              <li>外债美元偿债成本抬升</li>
-            </ul>
-          </div>
-          <div class="arrow">→</div>
-          <div class="chain-box">
-            <span class="pill p-dom">国内权衡</span>
-            <h4>三选一，按脆弱性排序</h4>
-            <ul>
-              <li>① 汇率刚性 / 外债多：被动跟随加息稳汇率</li>
-              <li>② 储备尚可：利率不动，外储干预 + 汇率弹性 + 审慎工具对冲</li>
-              <li>③ 内需偏弱：维持宽松错位，承受利差倒挂与贬值</li>
-            </ul>
-          </div>
-        </div>
 
-        <!-- 美联储降息 -->
-        <div class="chain-row">
-          <div class="chain-box">
-            <span class="pill p-fed">美联储降息</span>
-            <h4 style="color:var(--up)">宽松 · 降息或鸽派</h4>
-            <ul>
-              <li>美债收益率下行</li>
-              <li>美元指数走弱</li>
-              <li>中美利差压力缓解</li>
-            </ul>
-          </div>
-          <div class="arrow">→</div>
-          <div class="chain-box">
-            <span class="pill p-fx">汇率压力</span>
-            <h4>人民币升值 · 资本回流</h4>
-            <ul>
-              <li>贬值压力缓解，本币趋稳</li>
-              <li>外资回流新兴市场</li>
-              <li>外部流动性约束放松</li>
-            </ul>
-          </div>
-          <div class="arrow">→</div>
-          <div class="chain-box">
-            <span class="pill p-dom">国内权衡</span>
-            <h4>外部空间打开</h4>
-            <ul>
-              <li>可按国内需求降息 / 宽松，托底增长</li>
-              <li>亦可维持不变，观望内需与通胀修复</li>
-              <li>汇率约束减弱，政策更能“以我为主”</li>
-            </ul>
-          </div>
-        </div>
 
-        <!-- 美联储不变 -->
-        <div class="chain-row">
-          <div class="chain-box">
-            <span class="pill p-fed">美联储不变</span>
-            <h4 style="color:var(--flat)">按兵不动 · 观望</h4>
-            <ul>
-              <li>美债收益率区间震荡</li>
-              <li>美元方向不明</li>
-              <li>外部利率冲击中性</li>
-            </ul>
-          </div>
-          <div class="arrow">→</div>
-          <div class="chain-box">
-            <span class="pill p-fx">汇率压力</span>
-            <h4>汇率由贸易与偏好主导</h4>
-            <ul>
-              <li>看经常账户顺差、风险偏好</li>
-              <li>资本流动缺乏单一方向</li>
-              <li>外部扰动退居次要</li>
-            </ul>
-          </div>
-          <div class="arrow">→</div>
-          <div class="chain-box">
-            <span class="pill p-dom">国内权衡</span>
-            <h4>回归内部三情景</h4>
-            <ul>
-              <li>政策聚焦国内增长、通胀、就业</li>
-              <li>加 / 降 / 不变由内需与房价预期决定</li>
-              <li>外部只作为边际扰动项</li>
-            </ul>
-          </div>
-        </div>
       </div>
-    </div>
+    </section>
+    <section id="panel-house" class="panel">
+      <div class="ns-house">
 
-    <!-- 外部对照表 -->
-    <div class="card full">
-      <h2>对照表 · 美联储动作如何约束国内选择</h2>
-      <table>
-        <thead>
-          <tr><th>美联储动作</th><th>美元 / 美债</th><th>人民币与资本</th><th>国内最可能的政策取向</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="tag t-down">加息 / 鹰派</span></td>
-            <td>美元走强、美债收益率↑</td>
-            <td>贬值压力、资本外流、外储承压</td>
-            <td>脆弱经济体跟随加息；多数经济体不动用利率，改用外储与审慎工具；强内需国可宽松错位</td>
-          </tr>
-          <tr>
-            <td><span class="tag t-up">降息 / 鸽派</span></td>
-            <td>美元走弱、美债收益率↓</td>
-            <td>贬值缓解、资本回流</td>
-            <td>外部约束放松，具备降息宽松空间；也可维持不变等待基本面确认</td>
-          </tr>
-          <tr>
-            <td><span class="tag t-flat">维持不变</span></td>
-            <td>区间震荡、方向不明</td>
-            <td>汇率看贸易顺差与风险偏好</td>
-            <td>货币政策以我为主，回到国内增长、通胀、就业的内部权衡</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+        <div class="wrap">
 
-    <!-- 对照表 -->
-    <div class="card full">
-      <h2>对照表 · 传导要点</h2>
-      <table>
-        <thead>
-          <tr><th>板块</th><th>加息（收紧）</th><th>降息（宽松）</th><th>维持不变</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>债市</td>
-            <td><span class="tag t-down">利空 · 债价下跌</span></td>
-            <td><span class="tag t-up">利好 · 债价上涨</span></td>
-            <td><span class="tag t-flat">中性 · 看资金面与供给</span></td>
-          </tr>
-          <tr>
-            <td>股市</td>
-            <td><span class="tag t-down">利空 · 估值承压</span></td>
-            <td><span class="tag t-up">利好 · 估值支撑（视盈利）</span></td>
-            <td><span class="tag t-flat">中性 · 主线看盈利与偏好</span></td>
-          </tr>
-          <tr>
-            <td>房地产</td>
-            <td><span class="tag t-down">利空 · 成本抬升压需求</span></td>
-            <td><span class="tag t-up">利好 · 降月供、松融资</span></td>
-            <td><span class="tag t-flat">中性 · 看配套地产政策</span></td>
-          </tr>
-          <tr>
-            <td>出口</td>
-            <td><span class="tag t-down">偏空 · 人民币偏强削竞争力</span></td>
-            <td><span class="tag t-up">偏多 · 贬值压力利出口</span></td>
-            <td><span class="tag t-flat">中性 · 由外需与汇率主导</span></td>
-          </tr>
-          <tr>
-            <td>消费</td>
-            <td><span class="tag t-down">偏空 · 信贷成本高抑消费</span></td>
-            <td><span class="tag t-up">偏多 · 降消费贷成本</span></td>
-            <td><span class="tag t-flat">中性 · 看收入与就业信心</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+          <header>
+            <h1>四大一线城市房价 · 租售比与租金回报率时间线</h1>
+            <p>北京 · 上海 · 广州 · 深圳 ｜ 年度维度 2019–2025 ｜ 拖动时间线或点击年份节点查看各年指标与合理性判断</p>
+            <div class="meta">
+              <span class="chip">口径：二手住宅综合均价</span>
+              <span class="chip">房价单位：<b>元/㎡</b></span>
+              <span class="chip">租金单位：<b>元/㎡·月</b></span>
+              <span class="chip">数据更新：<b>2025 年度</b></span>
+            </div>
+          </header>
 
-    <!-- 传导链路 -->
-    <div class="card full">
-      <h2>传导链路速览</h2>
-      <div class="flow">
-        <div class="f">
-          <h3 style="color:var(--down)">加息路径</h3>
-          <ul>
-            <li>融资成本↑ → 债价↓、估值↓</li>
-            <li>按揭/开发贷变贵 → 地产需求降温</li>
-            <li>储蓄收益↑ → 借贷消费被抑制</li>
-            <li>利差走阔 → 人民币偏强，出口价格承压</li>
-          </ul>
+          <!-- 公式与合理区间 -->
+          <section class="formulas">
+            <div class="fcard">
+              <h3>① 租售比（房价相对租金的倍数）</h3>
+              <div class="formula">租售比 = 房价(元/㎡) ÷ 月租金(元/㎡·月)</div>
+              <div class="range">合理区间：<span class="tag-ok">200 – 300 个月</span>（约 17–25 年收回租金成本）；&gt;300 表示房价相对租金偏高。
+              </div>
+            </div>
+            <div class="fcard">
+              <h3>② 租金回报率（年租金 / 房价）</h3>
+              <div class="formula">回报率 = 月租金 × 12 ÷ 房屋总价</div>
+              <div class="range">合理区间：<span class="tag-ok">2.5% – 3.0%</span>；&lt;2.5% 表示出租收益偏低。</div>
+            </div>
+          </section>
+
+          <div class="note">
+            <b>口径换算提示：</b>两项指标存在恒等关系 —— 租售比(月) = 1200 ÷ 回报率(%)。严格换算下，200–300 个月对应回报率约 <b>4.0%–6.0%</b>，而 2.5%–3.0% 对应约
+            <b>400–480 个月</b>；题设两组合理区间口径并不完全闭合。本页按题设标准<b>并列展示、分别判定</b>，不强行统一。
+          </div>
+
+          <!-- 时间线 -->
+          <section class="timeline">
+            <div class="tl-top">
+              <div class="tl-year" id="h-tlYear">2025<small>当前所选年份</small></div>
+              <div class="nav-btns">
+                <button id="h-prevBtn" aria-label="上一年">‹</button>
+                <button id="h-nextBtn" aria-label="下一年">›</button>
+              </div>
+            </div>
+
+            <div class="track">
+              <div class="rail"></div>
+              <div class="fill" id="h-fill"></div>
+              <div class="nodes" id="h-nodes"></div>
+            </div>
+            <input type="range" id="h-slider" min="0" max="6" step="1" value="6">
+          </section>
+
+          <!-- 城市卡片 -->
+          <section class="grid" id="h-cards"></section>
+
+          <!-- 趋势图 -->
+          <section class="chart-box">
+            <div class="chart-head">
+              <h3 id="h-chartTitle">租金回报率走势（%）</h3>
+              <div class="seg">
+                <button id="h-segRet" class="active">回报率</button>
+                <button id="h-segRatio">租售比</button>
+              </div>
+            </div>
+            <svg id="h-chart" viewBox="0 0 1000 380" role="img"></svg>
+            <div class="legend" id="h-legend"></div>
+          </section>
+
+          <!-- 达标所需跌幅 -->
+          <section class="chart-box">
+            <div class="chart-head">
+              <h3 id="h-dropTitle">降至合理区间所需房价跌幅（租金不变）</h3>
+              <div class="seg" id="h-dropSeg">
+                <button data-k="r25" class="active">回报率2.5%</button>
+                <button data-k="r30">回报率3.0%</button>
+                <button data-k="s300">租售比300月</button>
+                <button data-k="s200">租售比200月</button>
+              </div>
+            </div>
+            <div class="drop-bars" id="h-dropBars"></div>
+            <div class="tgt-sub" id="h-dropNote" style="margin-top:12px"></div>
+          </section>
+
+          <!-- 分析结论 -->
+          <section class="analysis">
+            <h3>分析结论</h3>
+            <ul id="h-analysisList"></ul>
+          </section>
+
+          <div class="src">
+            <b>数据来源与说明：</b>房价与租金水平参考国家统计局 70 城价格指数、地方统计局/房地产主管部门公开成交均价，以及中指研究院、安居客、克而瑞、世联评估、开源证券、NIFD
+            等公开租赁与回报报告交叉整理；租金由回报率与房价按公式反推，保证指标自洽。官方部门逐城发布的多为价格指数与成交均价，租金回报率无官方年度序列，下表数值为机构口径综合测算，用于趋势与相对水平参考，不同机构口径存在差异，不构成投资建议。
+          </div>
+
         </div>
-        <div class="f">
-          <h3 style="color:var(--up)">降息路径</h3>
-          <ul>
-            <li>融资成本↓ → 债价↑、估值抬升</li>
-            <li>月供下降 → 托底购房与房企融资</li>
-            <li>消费贷变便宜 → 鼓励大件与信贷消费</li>
-            <li>利差收窄 → 人民币贬值压力，利出口</li>
-          </ul>
+
+
+
+      </div>
+    </section>
+    <section id="panel-rate" class="panel">
+      <div class="ns-rate">
+
+        <div class="wrap">
+          <header>
+            <h1>利率政策框架 · 外部冲击叠加国内三情景板块影响</h1>
+            <p>链路：<span style="color:#60a5fa">美联储利率变动</span> → <span style="color:#f59e0b">汇率与资本流动</span> → <span
+                style="color:#c084fc">国内政策权衡（加息 / 降息 / 不变）</span> → 债市、股市、房地产、出口、消费。评分为理论传导方向强度（−2 利空强 → +2 利好强，0
+              中性），不构成投资建议。</p>
+            <div class="legend-note">
+              <span><i class="dot" style="background:var(--down)"></i>利空 / 承压</span>
+              <span><i class="dot" style="background:var(--flat)"></i>中性</span>
+              <span><i class="dot" style="background:var(--up)"></i>利好 / 支撑</span>
+            </div>
+          </header>
+
+          <div class="grid">
+            <!-- 图1：雷达图 -->
+            <div class="card">
+              <h2>图一 · 影响强度雷达图</h2>
+              <div class="desc">三种利率情景在五个板块上的利好/利空轮廓，面积越大代表影响越强。</div>
+              <div id="r-radar" class="chart"></div>
+            </div>
+
+            <!-- 图2：分组柱状图 -->
+            <div class="card">
+              <h2>图二 · 分板块影响柱状图</h2>
+              <div class="desc">每个板块并列三根柱：加息（红）、降息（绿）、不变（灰），柱高为方向强度。</div>
+              <div id="r-bar" class="chart"></div>
+            </div>
+
+            <!-- 图3：热力图 -->
+            <div class="card full">
+              <h2>图三 · 情景 × 板块 影响热力图</h2>
+              <div class="desc">颜色越红代表利空越强，越绿代表利好越强；灰色为中性。单元格内标注方向与强度。</div>
+              <div id="r-heat" class="chart tall"></div>
+            </div>
+
+            <!-- 外部叠加层：美联储 → 汇率 → 国内权衡 -->
+            <div class="card full">
+              <h2>图四 · 外部叠加层：美联储利率 → 汇率 → 国内权衡</h2>
+              <div class="desc">外部冲击先经过美元/美债与人民币汇率、资本流动传导，再落到国内货币政策的三种权衡选择；最终才作用于下方五大板块。</div>
+              <div class="chain">
+                <div class="chain-head">
+                  <div>美联储动作（外部）</div>
+                  <div></div>
+                  <div>汇率 · 资本流动</div>
+                  <div></div>
+                  <div>国内政策权衡</div>
+                </div>
+
+                <!-- 美联储加息 -->
+                <div class="chain-row">
+                  <div class="chain-box">
+                    <span class="pill p-fed">美联储加息</span>
+                    <h4 style="color:var(--down)">收紧 · 25bp 或鹰派</h4>
+                    <ul>
+                      <li>美债收益率上行</li>
+                      <li>美元指数走强</li>
+                      <li>中美利差收窄/倒挂加深</li>
+                    </ul>
+                  </div>
+                  <div class="arrow">→</div>
+                  <div class="chain-box">
+                    <span class="pill p-fx">汇率压力</span>
+                    <h4>人民币贬值 · 资本外流</h4>
+                    <ul>
+                      <li>本币贬值压力上升</li>
+                      <li>外资流出、外储承压</li>
+                      <li>外债美元偿债成本抬升</li>
+                    </ul>
+                  </div>
+                  <div class="arrow">→</div>
+                  <div class="chain-box">
+                    <span class="pill p-dom">国内权衡</span>
+                    <h4>三选一，按脆弱性排序</h4>
+                    <ul>
+                      <li>① 汇率刚性 / 外债多：被动跟随加息稳汇率</li>
+                      <li>② 储备尚可：利率不动，外储干预 + 汇率弹性 + 审慎工具对冲</li>
+                      <li>③ 内需偏弱：维持宽松错位，承受利差倒挂与贬值</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- 美联储降息 -->
+                <div class="chain-row">
+                  <div class="chain-box">
+                    <span class="pill p-fed">美联储降息</span>
+                    <h4 style="color:var(--up)">宽松 · 降息或鸽派</h4>
+                    <ul>
+                      <li>美债收益率下行</li>
+                      <li>美元指数走弱</li>
+                      <li>中美利差压力缓解</li>
+                    </ul>
+                  </div>
+                  <div class="arrow">→</div>
+                  <div class="chain-box">
+                    <span class="pill p-fx">汇率压力</span>
+                    <h4>人民币升值 · 资本回流</h4>
+                    <ul>
+                      <li>贬值压力缓解，本币趋稳</li>
+                      <li>外资回流新兴市场</li>
+                      <li>外部流动性约束放松</li>
+                    </ul>
+                  </div>
+                  <div class="arrow">→</div>
+                  <div class="chain-box">
+                    <span class="pill p-dom">国内权衡</span>
+                    <h4>外部空间打开</h4>
+                    <ul>
+                      <li>可按国内需求降息 / 宽松，托底增长</li>
+                      <li>亦可维持不变，观望内需与通胀修复</li>
+                      <li>汇率约束减弱，政策更能“以我为主”</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- 美联储不变 -->
+                <div class="chain-row">
+                  <div class="chain-box">
+                    <span class="pill p-fed">美联储不变</span>
+                    <h4 style="color:var(--flat)">按兵不动 · 观望</h4>
+                    <ul>
+                      <li>美债收益率区间震荡</li>
+                      <li>美元方向不明</li>
+                      <li>外部利率冲击中性</li>
+                    </ul>
+                  </div>
+                  <div class="arrow">→</div>
+                  <div class="chain-box">
+                    <span class="pill p-fx">汇率压力</span>
+                    <h4>汇率由贸易与偏好主导</h4>
+                    <ul>
+                      <li>看经常账户顺差、风险偏好</li>
+                      <li>资本流动缺乏单一方向</li>
+                      <li>外部扰动退居次要</li>
+                    </ul>
+                  </div>
+                  <div class="arrow">→</div>
+                  <div class="chain-box">
+                    <span class="pill p-dom">国内权衡</span>
+                    <h4>回归内部三情景</h4>
+                    <ul>
+                      <li>政策聚焦国内增长、通胀、就业</li>
+                      <li>加 / 降 / 不变由内需与房价预期决定</li>
+                      <li>外部只作为边际扰动项</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 外部对照表 -->
+            <div class="card full">
+              <h2>对照表 · 美联储动作如何约束国内选择</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>美联储动作</th>
+                    <th>美元 / 美债</th>
+                    <th>人民币与资本</th>
+                    <th>国内最可能的政策取向</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="tag t-down">加息 / 鹰派</span></td>
+                    <td>美元走强、美债收益率↑</td>
+                    <td>贬值压力、资本外流、外储承压</td>
+                    <td>脆弱经济体跟随加息；多数经济体不动用利率，改用外储与审慎工具；强内需国可宽松错位</td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag t-up">降息 / 鸽派</span></td>
+                    <td>美元走弱、美债收益率↓</td>
+                    <td>贬值缓解、资本回流</td>
+                    <td>外部约束放松，具备降息宽松空间；也可维持不变等待基本面确认</td>
+                  </tr>
+                  <tr>
+                    <td><span class="tag t-flat">维持不变</span></td>
+                    <td>区间震荡、方向不明</td>
+                    <td>汇率看贸易顺差与风险偏好</td>
+                    <td>货币政策以我为主，回到国内增长、通胀、就业的内部权衡</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 对照表 -->
+            <div class="card full">
+              <h2>对照表 · 传导要点</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>板块</th>
+                    <th>加息（收紧）</th>
+                    <th>降息（宽松）</th>
+                    <th>维持不变</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>债市</td>
+                    <td><span class="tag t-down">利空 · 债价下跌</span></td>
+                    <td><span class="tag t-up">利好 · 债价上涨</span></td>
+                    <td><span class="tag t-flat">中性 · 看资金面与供给</span></td>
+                  </tr>
+                  <tr>
+                    <td>股市</td>
+                    <td><span class="tag t-down">利空 · 估值承压</span></td>
+                    <td><span class="tag t-up">利好 · 估值支撑（视盈利）</span></td>
+                    <td><span class="tag t-flat">中性 · 主线看盈利与偏好</span></td>
+                  </tr>
+                  <tr>
+                    <td>房地产</td>
+                    <td><span class="tag t-down">利空 · 成本抬升压需求</span></td>
+                    <td><span class="tag t-up">利好 · 降月供、松融资</span></td>
+                    <td><span class="tag t-flat">中性 · 看配套地产政策</span></td>
+                  </tr>
+                  <tr>
+                    <td>出口</td>
+                    <td><span class="tag t-down">偏空 · 人民币偏强削竞争力</span></td>
+                    <td><span class="tag t-up">偏多 · 贬值压力利出口</span></td>
+                    <td><span class="tag t-flat">中性 · 由外需与汇率主导</span></td>
+                  </tr>
+                  <tr>
+                    <td>消费</td>
+                    <td><span class="tag t-down">偏空 · 信贷成本高抑消费</span></td>
+                    <td><span class="tag t-up">偏多 · 降消费贷成本</span></td>
+                    <td><span class="tag t-flat">中性 · 看收入与就业信心</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 传导链路 -->
+            <div class="card full">
+              <h2>传导链路速览</h2>
+              <div class="flow">
+                <div class="f">
+                  <h3 style="color:var(--down)">加息路径</h3>
+                  <ul>
+                    <li>融资成本↑ → 债价↓、估值↓</li>
+                    <li>按揭/开发贷变贵 → 地产需求降温</li>
+                    <li>储蓄收益↑ → 借贷消费被抑制</li>
+                    <li>利差走阔 → 人民币偏强，出口价格承压</li>
+                  </ul>
+                </div>
+                <div class="f">
+                  <h3 style="color:var(--up)">降息路径</h3>
+                  <ul>
+                    <li>融资成本↓ → 债价↑、估值抬升</li>
+                    <li>月供下降 → 托底购房与房企融资</li>
+                    <li>消费贷变便宜 → 鼓励大件与信贷消费</li>
+                    <li>利差收窄 → 人民币贬值压力，利出口</li>
+                  </ul>
+                </div>
+                <div class="f">
+                  <h3 style="color:var(--flat)">不变路径</h3>
+                  <ul>
+                    <li>利率本身不提供方向</li>
+                    <li>市场交易未来“加/降”预期</li>
+                    <li>定价交给盈利、风险偏好、外部扰动</li>
+                    <li>板块走势更多取决于配套政策与基本面</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer>
+            说明：以上为宏观理论传导框架，存在例外（如“衰退式降息”中盈利崩塌可抵消估值利好；加息若源于外需极强，出口未必立刻下滑）。外部冲击能否倒逼国内加息，取决于汇率制度、外储厚度、美元外债占比与内需强弱；25bp
+            若已被市场提前计价，落地后冲击往往钝化。评分为定性方向映射，非精确预测。本页面仅作知识梳理，不构成任何投资建议。
+          </footer>
         </div>
-        <div class="f">
-          <h3 style="color:var(--flat)">不变路径</h3>
-          <ul>
-            <li>利率本身不提供方向</li>
-            <li>市场交易未来“加/降”预期</li>
-            <li>定价交给盈利、风险偏好、外部扰动</li>
-            <li>板块走势更多取决于配套政策与基本面</li>
-          </ul>
+
+
+
+      </div>
+    </section>
+    <section id="panel-market" class="panel">
+      <div class="ns-market">
+        <div class="mk-head">
+          <div>
+            <h2>金价 · 汇率行情</h2>
+            <p class="mk-desc">国际现货黄金 · 国内金价折算 · 主要国际货币对，报价随接口刷新</p>
+          </div>
+          <button id="mk-refresh" class="mk-btn">刷新</button>
         </div>
+        <div class="mk-grid">
+          <div class="mk-card mk-gold">
+            <div class="mk-card-title">国际金价（现货黄金）</div>
+            <div class="mk-big" id="mk-intl">$--</div>
+            <div class="mk-sub" id="mk-intl-g">--</div>
+          </div>
+          <div class="mk-card mk-cngold">
+            <div class="mk-card-title">国内金价（现货折算 · 人民币/克）</div>
+            <div class="mk-big" id="mk-cny">¥--</div>
+            <div class="mk-sub" id="mk-cny-oz">--</div>
+          </div>
+        </div>
+        <div class="mk-grid mk-fx">
+          <div class="mk-card">
+            <div class="mk-card-title">美元 / 人民币</div>
+            <div class="mk-mid" id="mk-usdcny">--</div>
+            <div class="mk-sub" id="mk-usdcny-d">--</div>
+          </div>
+          <div class="mk-card">
+            <div class="mk-card-title">欧元 / 美元</div>
+            <div class="mk-mid" id="mk-eurusd">--</div>
+            <div class="mk-sub" id="mk-eurusd-d">--</div>
+          </div>
+          <div class="mk-card">
+            <div class="mk-card-title">英镑 / 美元</div>
+            <div class="mk-mid" id="mk-gbpusd">--</div>
+            <div class="mk-sub" id="mk-gbpusd-d">--</div>
+          </div>
+          <div class="mk-card">
+            <div class="mk-card-title">美元 / 日元</div>
+            <div class="mk-mid" id="mk-usdjpy">--</div>
+            <div class="mk-sub" id="mk-usdjpy-d">--</div>
+          </div>
+        </div>
+        <div class="mk-stock-head">
+          <h3>主要股市指数</h3>
+          <p class="mk-desc">纳斯达克 · 标普 · 道指 · 上证 · 深证 · 恒生 · 日经 · KOSPI</p>
+        </div>
+        <div id="mk-stocks" class="mk-stock-grid"></div>
+        <div class="mk-foot" id="mk-status">正在加载行情……</div>
       </div>
-    </div>
-  </div>
+    </section>
+    <section id="panel-feedback" class="panel">
+      <form id="mailForm" class="ns-feedback" autocomplete="off">
+        <!-- 隐藏字段：标题（类型）/ 正文 / 姓名，由脚本自动填；收件人由服务端固定 -->
+        <input type="hidden" name="subject" id="h-subject">
+        <input type="hidden" name="text" id="h-text">
+        <input type="hidden" name="name" id="h-name">
+        <div class="fb-card">
+          <h2>意见 · 建议 · 需求 · 商务合作</h2>
+          <p class="fb-desc">欢迎留下你的想法或合作意向，提交后将直达指定邮箱，无需打开邮件客户端。</p>
 
-  <footer>
-    说明：以上为宏观理论传导框架，存在例外（如“衰退式降息”中盈利崩塌可抵消估值利好；加息若源于外需极强，出口未必立刻下滑）。外部冲击能否倒逼国内加息，取决于汇率制度、外储厚度、美元外债占比与内需强弱；25bp 若已被市场提前计价，落地后冲击往往钝化。评分为定性方向映射，非精确预测。本页面仅作知识梳理，不构成任何投资建议。
-  </footer>
-</div>
+          <div class="fb-row">
+            <label class="fb-label">身份</label>
+            <div class="fb-options">
+              <label class="fb-opt"><input type="radio" name="fb-identity" value="insider" checked> 自己人（填写真实姓名）</label>
+              <label class="fb-opt"><input type="radio" name="fb-identity" value="stranger"> 不认识（填写姓氏）</label>
+            </div>
+            <input type="text" id="fb-name" class="fb-input" placeholder="请输入真实姓名" maxlength="30">
+          </div>
+
+          <div class="fb-row">
+            <label class="fb-label">类型</label>
+            <div class="fb-options">
+              <label class="fb-opt"><input type="radio" name="fb-category" value="suggest" checked> 建议</label>
+              <label class="fb-opt"><input type="radio" name="fb-category" value="demand"> 需求</label>
+              <label class="fb-opt"><input type="radio" name="fb-category" value="biz"> 商务合作</label>
+            </div>
+          </div>
+
+          <div class="fb-row">
+            <label class="fb-label" id="fb-content-label">建议内容</label>
+            <textarea id="fb-text" class="fb-textarea" rows="5" placeholder="请写下你的建议……"></textarea>
+            <input type="tel" id="fb-phone" class="fb-input" style="display:none" placeholder="请留下有效手机号（11 位）"
+              maxlength="11">
+            <input type="email" id="fb-email" class="fb-input" style="display:none" placeholder="请留下联系邮箱">
+            <input type="text" id="fb-wechat" class="fb-input" style="display:none" placeholder="请留下微信号" maxlength="30">
+          </div>
+
+          <button type="submit" id="fb-submit" class="fb-submit">提交</button>
+          <div id="fb-err" class="fb-err" style="display:none"></div>
+          <div id="fb-tip" class="fb-tip" style="display:none">已提交成功</div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <style>
+    /* ---- 各面板样式 ---- */
+    .ns-cycle * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .ns-cycle,
+    .ns-cycle {
+      height: 100%;
+    }
+
+    .ns-cycle {
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(1200px 700px at 50% -10%, #1a2444 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100%;
+      padding: 24px 16px 40px;
+    }
+
+    .ns-cycle .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .ns-cycle header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .ns-cycle header h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .ns-cycle header p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .ns-cycle .stage {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 12px 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+    }
+
+    .ns-cycle .canvas-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .ns-cycle canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      touch-action: none;
+    }
+
+    .ns-cycle canvas.grab {
+      cursor: grab;
+    }
+
+    .ns-cycle canvas.grabbing {
+      cursor: grabbing;
+    }
+
+    .ns-cycle .legend-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 10px 10px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ns-cycle .legend-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ns-cycle .key {
+      width: 18px;
+      height: 0;
+      border-top: 2px solid;
+      display: inline-block;
+    }
+
+    .ns-cycle .key.solid {
+      border-top-style: solid;
+      border-color: #fff;
+    }
+
+    .ns-cycle .key.dash {
+      border-top-style: dashed;
+      border-color: #38bdf8;
+    }
+
+    .ns-cycle .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 10px 4px;
+    }
+
+    .ns-cycle .btn {
+      background: #223055;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .2s;
+    }
+
+    .ns-cycle .btn:hover {
+      background: #2c3d68;
+    }
+
+    .ns-cycle .btn.primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .ns-cycle .speed {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .ns-cycle .speed input {
+      width: 140px;
+      accent-color: #3b82f6;
+    }
+
+    .ns-cycle .clock {
+      margin-left: auto;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .ns-cycle .clock b {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ns-cycle .legend {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .ns-cycle .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ns-cycle .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--c);
+    }
+
+    .ns-cycle .card .name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .ns-cycle .card .alias {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .ns-cycle .card .period {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .ns-cycle .card .period b {
+      color: var(--c);
+    }
+
+    .ns-cycle .card .drive {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .ns-cycle .card .stage-tag {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--c);
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .ns-cycle .card .now-pos {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .ns-cycle .card .now-pos b {
+      color: var(--c);
+    }
+
+    .ns-cycle .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c);
+      display: inline-block;
+    }
+
+    @media (max-width:860px) {
+      .ns-cycle .legend {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ns-cycle header h1 {
+        font-size: 21px;
+      }
+
+      .ns-cycle .clock {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    @media (max-width:520px) {
+      .ns-cycle .legend {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ns-house * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    .ns-house {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: linear-gradient(160deg, #0b1120, #0f172a 40%, #111c33);
+      color: var(--txt);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .ns-house .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 60px
+    }
+
+    .ns-house header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: .5px
+    }
+
+    .ns-house header p {
+      color: var(--sub);
+      margin-top: 8px;
+      font-size: 14px
+    }
+
+    .ns-house .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px
+    }
+
+    .ns-house .chip {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      color: var(--sub)
+    }
+
+    .ns-house .chip b {
+      color: var(--txt)
+    }
+
+    .ns-house .formulas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 22px 0
+    }
+
+    .ns-house .fcard {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px
+    }
+
+    .ns-house .fcard h3 {
+      font-size: 14px;
+      color: var(--sub);
+      font-weight: 600;
+      margin-bottom: 10px
+    }
+
+    .ns-house .fcard .formula {
+      font-size: 16px;
+      font-weight: 700;
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px
+    }
+
+    .ns-house .fcard .range {
+      font-size: 13.5px
+    }
+
+    .ns-house .tag-ok {
+      color: var(--ok);
+      font-weight: 700
+    }
+
+    .ns-house .note {
+      background: #1a2333;
+      border-left: 3px solid var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 14px
+    }
+
+    .ns-house .note b {
+      color: var(--txt)
+    }
+
+    .ns-house .timeline {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin: 22px 0
+    }
+
+    .ns-house .tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .ns-house .tl-year {
+      font-size: 30px;
+      font-weight: 800
+    }
+
+    .ns-house .tl-year small {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 500;
+      margin-left: 8px
+    }
+
+    .ns-house .nav-btns {
+      display: flex;
+      gap: 10px
+    }
+
+    .ns-house .nav-btns button {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--txt);
+      font-size: 18px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .ns-house .nav-btns button:hover {
+      background: #334155
+    }
+
+    .ns-house .nav-btns button:disabled {
+      opacity: .35;
+      cursor: not-allowed
+    }
+
+    .ns-house .track {
+      position: relative;
+      margin: 22px 6px 8px
+    }
+
+    .ns-house .track .rail {
+      position: absolute;
+      top: 13px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--line);
+      border-radius: 4px
+    }
+
+    .ns-house .track .fill {
+      position: absolute;
+      top: 13px;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #22c55e);
+      border-radius: 4px
+    }
+
+    .ns-house .nodes {
+      display: flex;
+      justify-content: space-between;
+      position: relative
+    }
+
+    .ns-house .node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--sub)
+    }
+
+    .ns-house .node .dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--panel2);
+      border: 2px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .15s
+    }
+
+    .ns-house .node .lbl {
+      font-size: 12px
+    }
+
+    .ns-house .node.active .dot {
+      background: #3b82f6;
+      border-color: #60a5fa;
+      color: #fff;
+      transform: scale(1.12)
+    }
+
+    .ns-house .node.active .lbl {
+      color: var(--txt);
+      font-weight: 700
+    }
+
+    .ns-house .node:hover .dot {
+      border-color: #60a5fa
+    }
+
+    .ns-house input[type=range] {
+      width: 100%;
+      margin-top: 16px;
+      -webkit-appearance: none;
+      background: transparent
+    }
+
+    .ns-house input[type=range]::-webkit-slider-runnable-track {
+      height: 6px;
+      background: var(--line);
+      border-radius: 6px
+    }
+
+    .ns-house input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #60a5fa;
+      border: 3px solid #fff;
+      margin-top: -7px;
+      cursor: pointer
+    }
+
+    .ns-house input[type=range]::-moz-range-track {
+      height: 6px;
+      background: var(--line);
+      border-radius: 6px
+    }
+
+    .ns-house input[type=range]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #60a5fa;
+      border: 3px solid #fff;
+      cursor: pointer
+    }
+
+    .ns-house .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 18px 0
+    }
+
+    .ns-house .ccard {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .ns-house .ccard::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--cc)
+    }
+
+    .ns-house .cc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px
+    }
+
+    .ns-house .cc-name {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .ns-house .cc-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cc)
+    }
+
+    .ns-house .big {
+      font-size: 26px;
+      font-weight: 800
+    }
+
+    .ns-house .big small {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 500
+    }
+
+    .ns-house .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-top: 1px dashed var(--line);
+      font-size: 13.5px
+    }
+
+    .ns-house .row .k {
+      color: var(--sub)
+    }
+
+    .ns-house .val {
+      font-weight: 700
+    }
+
+    .ns-house .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .ns-house .pill.ok {
+      background: rgba(34, 197, 94, .15);
+      color: var(--ok)
+    }
+
+    .ns-house .pill.bad {
+      background: rgba(239, 68, 68, .15);
+      color: var(--bad)
+    }
+
+    .ns-house .pill.warn {
+      background: rgba(245, 158, 11, .15);
+      color: var(--warn)
+    }
+
+    .ns-house .bar {
+      height: 7px;
+      border-radius: 6px;
+      background: var(--panel2);
+      margin-top: 12px;
+      overflow: hidden
+    }
+
+    .ns-house .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 6px;
+      background: var(--cc)
+    }
+
+    .ns-house .tgt {
+      margin-top: 12px;
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px
+    }
+
+    .ns-house .tgt-head {
+      font-size: 12px;
+      color: var(--sub);
+      margin-bottom: 6px
+    }
+
+    .ns-house .tgt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      font-size: 12.5px
+    }
+
+    .ns-house .tgt-row .lab {
+      color: var(--sub)
+    }
+
+    .ns-house .tgt-row .num {
+      font-weight: 700
+    }
+
+    .ns-house .drop {
+      color: var(--bad);
+      font-weight: 700
+    }
+
+    .ns-house .drop small {
+      color: var(--sub);
+      font-weight: 500
+    }
+
+    .ns-house .tgt-sub {
+      font-size: 11px;
+      color: var(--sub);
+      margin-top: 6px;
+      line-height: 1.5
+    }
+
+    .ns-house .drop-bars {
+      display: grid;
+      gap: 16px;
+      margin-top: 8px
+    }
+
+    .ns-house .dbar {
+      display: grid;
+      grid-template-columns: 54px 1fr 130px;
+      align-items: center;
+      gap: 12px
+    }
+
+    .ns-house .dbar .nm {
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .ns-house .dbar .track2 {
+      height: 22px;
+      background: var(--panel2);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .ns-house .dbar .track2 i {
+      display: block;
+      height: 100%;
+      border-radius: 8px
+    }
+
+    .ns-house .dbar .val {
+      font-size: 13px;
+      color: var(--sub);
+      text-align: right
+    }
+
+    .ns-house .dbar .val b {
+      color: var(--txt);
+      font-size: 14px
+    }
+
+    @media(max-width:560px) {
+      .ns-house .dbar {
+        grid-template-columns: 44px 1fr 104px;
+        gap: 8px
+      }
+    }
+
+    .ns-house .chart-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 18px
+    }
+
+    .ns-house .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px
+    }
+
+    .ns-house .chart-head h3 {
+      font-size: 16px
+    }
+
+    .ns-house .seg {
+      display: flex;
+      background: var(--panel2);
+      border-radius: 10px;
+      padding: 3px
+    }
+
+    .ns-house .seg button {
+      border: none;
+      background: none;
+      color: var(--sub);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer
+    }
+
+    .ns-house .seg button.active {
+      background: #3b82f6;
+      color: #fff
+    }
+
+    .ns-house svg {
+      width: 100%;
+      height: auto;
+      display: block
+    }
+
+    .ns-house .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--sub)
+    }
+
+    .ns-house .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .ns-house .legend i {
+      width: 12px;
+      height: 3px;
+      border-radius: 3px;
+      display: inline-block
+    }
+
+    .ns-house .analysis {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 22px
+    }
+
+    .ns-house .analysis h3 {
+      font-size: 17px;
+      margin-bottom: 12px
+    }
+
+    .ns-house .analysis ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      color: #cbd5e1
+    }
+
+    .ns-house .analysis b {
+      color: var(--txt)
+    }
+
+    .ns-house .src {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.7;
+      border-top: 1px solid var(--line);
+      padding-top: 16px
+    }
+
+    @media(max-width:560px) {
+      .ns-house header h1 {
+        font-size: 21px
+      }
+
+      .ns-house .tl-year {
+        font-size: 24px
+      }
+
+      .ns-house .node .lbl {
+        font-size: 11px
+      }
+    }
+
+    .ns-rate * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    .ns-rate {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      padding: 24px 16px 40px
+    }
+
+    .ns-rate .wrap {
+      max-width: 1180px;
+      margin: 0 auto
+    }
+
+    .ns-rate header {
+      margin-bottom: 20px
+    }
+
+    .ns-rate header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: .5px
+    }
+
+    .ns-rate header p {
+      margin-top: 8px;
+      color: var(--sub);
+      font-size: 14px;
+      line-height: 1.7
+    }
+
+    .ns-rate .legend-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--sub)
+    }
+
+    .ns-rate .legend-note span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .ns-rate .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block
+    }
+
+    .ns-rate .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    .ns-rate .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px
+    }
+
+    .ns-rate .card.full {
+      grid-column: 1 / -1
+    }
+
+    .ns-rate .card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px
+    }
+
+    .ns-rate .card .desc {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-bottom: 10px;
+      line-height: 1.6
+    }
+
+    .ns-rate .chart {
+      width: 100%;
+      height: 340px
+    }
+
+    .ns-rate .chart.tall {
+      height: 380px
+    }
+
+    .ns-rate table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 6px
+    }
+
+    .ns-rate th,
+    .ns-rate td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: center
+    }
+
+    .ns-rate th {
+      color: var(--sub);
+      font-weight: 500
+    }
+
+    .ns-rate td:first-child,
+    .ns-rate th:first-child {
+      text-align: left
+    }
+
+    .ns-rate .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .ns-rate .t-up {
+      color: var(--up);
+      background: rgba(34, 197, 94, .12)
+    }
+
+    .ns-rate .t-down {
+      color: var(--down);
+      background: rgba(239, 68, 68, .12)
+    }
+
+    .ns-rate .t-flat {
+      color: var(--flat);
+      background: rgba(148, 163, 184, .12)
+    }
+
+    .ns-rate .flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 6px
+    }
+
+    .ns-rate .flow .f {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px
+    }
+
+    .ns-rate .flow .f h3 {
+      font-size: 14px;
+      margin-bottom: 8px
+    }
+
+    .ns-rate .flow .f ul {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--sub);
+      line-height: 1.9
+    }
+
+    .ns-rate .flow .f li::before {
+      content: "· ";
+      color: var(--text)
+    }
+
+    .ns-rate .chain {
+      margin-top: 6px
+    }
+
+    .ns-rate .chain-head {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    .ns-rate .chain-head div {
+      font-size: 12px;
+      color: var(--sub);
+      text-align: center
+    }
+
+    .ns-rate .chain-row {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 12px
+    }
+
+    .ns-rate .chain-box {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px
+    }
+
+    .ns-rate .chain-box h4 {
+      font-size: 13.5px;
+      margin-bottom: 6px
+    }
+
+    .ns-rate .chain-box p {
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.7
+    }
+
+    .ns-rate .chain-box ul {
+      list-style: none;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.8
+    }
+
+    .ns-rate .chain-box li::before {
+      content: "· ";
+      color: var(--text)
+    }
+
+    .ns-rate .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sub);
+      font-size: 20px
+    }
+
+    .ns-rate .pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px
+    }
+
+    .ns-rate .p-fed {
+      background: rgba(96, 165, 250, .15);
+      color: #60a5fa
+    }
+
+    .ns-rate .p-fx {
+      background: rgba(245, 158, 11, .15);
+      color: #f59e0b
+    }
+
+    .ns-rate .p-dom {
+      background: rgba(168, 85, 247, .15);
+      color: #c084fc
+    }
+
+    .ns-rate footer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.7;
+      border-top: 1px solid var(--line);
+      padding-top: 14px
+    }
+
+    @media(max-width:820px) {
+      .ns-rate .grid {
+        grid-template-columns: 1fr
+      }
+
+      .ns-rate .flow {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .ns-feedback .fb-card {
+      background: var(--panel, #1e293b);
+      border: 1px solid var(--line, #334155);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 720px;
+      margin: 0 auto
+    }
+
+    .ns-feedback .fb-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px
+    }
+
+    .ns-feedback .fb-desc {
+      color: var(--sub, #94a3b8);
+      font-size: 13.5px;
+      margin-bottom: 20px
+    }
+
+    .ns-feedback .fb-row {
+      margin-bottom: 18px
+    }
+
+    .ns-feedback .fb-label {
+      display: block;
+      font-size: 13.5px;
+      color: var(--sub, #94a3b8);
+      margin-bottom: 8px
+    }
+
+    .ns-feedback .fb-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px
+    }
+
+    .ns-feedback .fb-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--txt, #e2e8f0);
+      cursor: pointer
+    }
+
+    .ns-feedback .fb-opt input {
+      accent-color: #2563eb;
+      width: 15px;
+      height: 15px
+    }
+
+    .ns-feedback .fb-input {
+      width: 100%;
+      background: #0b1220;
+      border: 1px solid var(--line, #334155);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--txt, #e2e8f0);
+      font-size: 14.5px;
+      font-family: inherit
+    }
+
+    .ns-feedback .fb-input+.fb-input {
+      margin-top: 10px
+    }
+
+    .ns-feedback .fb-input::placeholder {
+      color: #64748b
+    }
+
+    .ns-feedback .fb-textarea {
+      width: 100%;
+      background: #0b1220;
+      border: 1px solid var(--line, #334155);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--txt, #e2e8f0);
+      font-size: 14.5px;
+      font-family: inherit;
+      resize: vertical;
+      line-height: 1.6
+    }
+
+    .ns-feedback .fb-textarea::placeholder {
+      color: #64748b
+    }
+
+    .ns-feedback .fb-submit {
+      background: #2563eb;
+      border: 1px solid #3b82f6;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 32px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .15s
+    }
+
+    .ns-feedback .fb-submit:hover {
+      background: #1d4ed8
+    }
+
+    .ns-feedback .fb-submit:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .ns-feedback .fb-tip {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #22c55e
+    }
+
+    .ns-feedback .fb-tip.warn {
+      color: #f59e0b
+    }
+
+    .ns-feedback .fb-err {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #ef4444
+    }
+
+    @media(max-width:560px) {
+      .ns-feedback .fb-card {
+        padding: 18px
+      }
+    }
 
 
+    .ns-market {
+      max-width: 1080px;
+      margin: 0 auto
+    }
 
-</div></section>
-  <section id="panel-market" class="panel">
-<div class="ns-market">
-  <div class="mk-head">
-    <div>
-      <h2>金价 · 汇率行情</h2>
-      <p class="mk-desc">国际现货黄金 · 国内金价折算 · 主要国际货币对，报价随接口刷新</p>
-    </div>
-    <button id="mk-refresh" class="mk-btn">刷新</button>
-  </div>
-  <div class="mk-grid">
-    <div class="mk-card mk-gold">
-      <div class="mk-card-title">国际金价（现货黄金）</div>
-      <div class="mk-big" id="mk-intl">$--</div>
-      <div class="mk-sub" id="mk-intl-g">--</div>
-    </div>
-    <div class="mk-card mk-cngold">
-      <div class="mk-card-title">国内金价（现货折算 · 人民币/克）</div>
-      <div class="mk-big" id="mk-cny">¥--</div>
-      <div class="mk-sub" id="mk-cny-oz">--</div>
-    </div>
-  </div>
-  <div class="mk-grid mk-fx">
-    <div class="mk-card">
-      <div class="mk-card-title">美元 / 人民币</div>
-      <div class="mk-mid" id="mk-usdcny">--</div>
-      <div class="mk-sub" id="mk-usdcny-d">--</div>
-    </div>
-    <div class="mk-card">
-      <div class="mk-card-title">欧元 / 美元</div>
-      <div class="mk-mid" id="mk-eurusd">--</div>
-      <div class="mk-sub" id="mk-eurusd-d">--</div>
-    </div>
-    <div class="mk-card">
-      <div class="mk-card-title">英镑 / 美元</div>
-      <div class="mk-mid" id="mk-gbpusd">--</div>
-      <div class="mk-sub" id="mk-gbpusd-d">--</div>
-    </div>
-    <div class="mk-card">
-      <div class="mk-card-title">美元 / 日元</div>
-      <div class="mk-mid" id="mk-usdjpy">--</div>
-      <div class="mk-sub" id="mk-usdjpy-d">--</div>
-    </div>
-  </div>
-  <div class="mk-stock-head">
-    <h3>主要股市指数</h3>
-    <p class="mk-desc">纳斯达克 · 标普 · 道指 · 上证 · 深证 · 恒生 · 日经 · KOSPI</p>
-  </div>
-  <div id="mk-stocks" class="mk-stock-grid"></div>
-  <div class="mk-foot" id="mk-status">正在加载行情……</div>
-</div>
-</section>
-  <section id="panel-feedback" class="panel">
-<form id="mailForm" class="ns-feedback" autocomplete="off">
-  <!-- 隐藏字段：标题（类型）/ 正文 / 姓名，由脚本自动填；收件人由服务端固定 -->
-  <input type="hidden" name="subject" id="h-subject">
-  <input type="hidden" name="text" id="h-text">
-  <input type="hidden" name="name" id="h-name">
-  <div class="fb-card">
-    <h2>意见 · 建议 · 需求 · 商务合作</h2>
-    <p class="fb-desc">欢迎留下你的想法或合作意向，提交后将直达指定邮箱，无需打开邮件客户端。</p>
+    .mk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px
+    }
 
-    <div class="fb-row">
-      <label class="fb-label">身份</label>
-      <div class="fb-options">
-        <label class="fb-opt"><input type="radio" name="fb-identity" value="insider" checked> 自己人（填写真实姓名）</label>
-        <label class="fb-opt"><input type="radio" name="fb-identity" value="stranger"> 不认识（填写姓氏）</label>
-      </div>
-      <input type="text" id="fb-name" class="fb-input" placeholder="请输入真实姓名" maxlength="30">
-    </div>
+    .mk-head h2 {
+      font-size: 20px;
+      font-weight: 800
+    }
 
-    <div class="fb-row">
-      <label class="fb-label">类型</label>
-      <div class="fb-options">
-        <label class="fb-opt"><input type="radio" name="fb-category" value="suggest" checked> 建议</label>
-        <label class="fb-opt"><input type="radio" name="fb-category" value="demand"> 需求</label>
-        <label class="fb-opt"><input type="radio" name="fb-category" value="biz"> 商务合作</label>
-      </div>
-    </div>
+    .mk-desc {
+      color: var(--sub, #94a3b8);
+      font-size: 13.5px;
+      margin-top: 4px
+    }
 
-    <div class="fb-row">
-      <label class="fb-label" id="fb-content-label">建议内容</label>
-      <textarea id="fb-text" class="fb-textarea" rows="5" placeholder="请写下你的建议……"></textarea>
-      <input type="tel" id="fb-phone" class="fb-input" style="display:none" placeholder="请留下有效手机号（11 位）" maxlength="11">
-      <input type="email" id="fb-email" class="fb-input" style="display:none" placeholder="请留下联系邮箱">
-      <input type="text" id="fb-wechat" class="fb-input" style="display:none" placeholder="请留下微信号" maxlength="30">
-    </div>
+    .mk-btn {
+      background: #2563eb;
+      border: 1px solid #3b82f6;
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .15s
+    }
 
-    <button type="submit" id="fb-submit" class="fb-submit">提交</button>
-    <div id="fb-err" class="fb-err" style="display:none"></div>
-    <div id="fb-tip" class="fb-tip" style="display:none">已提交成功</div>
-  </div>
-</form>
-</section>
-</main>
+    .mk-btn:hover {
+      background: #1d4ed8
+    }
 
-<style>
-/* ---- 各面板样式 ---- */
-.ns-cycle *{margin:0;padding:0;box-sizing:border-box;}
-.ns-cycle, .ns-cycle{height:100%;}
-.ns-cycle{
-    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:radial-gradient(1200px 700px at 50% -10%,#1a2444 0%,var(--bg) 55%);
-    color:var(--text);
-    min-height:100%;
-    padding:24px 16px 40px;
-  }
-.ns-cycle .wrap{max-width:1080px;margin:0 auto;}
-.ns-cycle header{text-align:center;margin-bottom:22px;}
-.ns-cycle header h1{font-size:26px;font-weight:900;letter-spacing:1px;}
-.ns-cycle header p{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.7;}
-.ns-cycle .stage{
-    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:16px 12px 10px;
-    box-shadow:0 20px 50px rgba(0,0,0,.35);
-  }
-.ns-cycle .canvas-box{position:relative;width:100%;}
-.ns-cycle canvas{display:block;width:100%;height:auto;border-radius:12px;touch-action:none;}
-.ns-cycle canvas.grab{cursor:grab;}
-.ns-cycle canvas.grabbing{cursor:grabbing;}
-.ns-cycle .legend-note{
-    display:flex;flex-wrap:wrap;gap:18px;padding:10px 10px 0;font-size:12px;color:var(--muted);
-  }
-.ns-cycle .legend-note span{display:inline-flex;align-items:center;gap:6px;}
-.ns-cycle .key{width:18px;height:0;border-top:2px solid;display:inline-block;}
-.ns-cycle .key.solid{border-top-style:solid;border-color:#fff;}
-.ns-cycle .key.dash{border-top-style:dashed;border-color:#38bdf8;}
-.ns-cycle .controls{
-    display:flex;flex-wrap:wrap;align-items:center;gap:14px;
-    padding:12px 10px 4px;
-  }
-.ns-cycle .btn{
-    background:#223055;color:var(--text);border:1px solid var(--line);
-    border-radius:10px;padding:8px 16px;font-size:14px;cursor:pointer;
-    font-family:inherit;transition:.2s;
-  }
-.ns-cycle .btn:hover{background:#2c3d68;}
-.ns-cycle .btn.primary{background:#2563eb;border-color:#3b82f6;}
-.ns-cycle .speed{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;}
-.ns-cycle .speed input{width:140px;accent-color:#3b82f6;}
-.ns-cycle .clock{margin-left:auto;font-size:14px;color:var(--muted);}
-.ns-cycle .clock b{color:var(--text);font-variant-numeric:tabular-nums;}
-.ns-cycle .legend{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;
-  }
-.ns-cycle .card{
-    background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:14px;position:relative;overflow:hidden;
-  }
-.ns-cycle .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);}
-.ns-cycle .card .name{font-weight:700;font-size:15px;}
-.ns-cycle .card .alias{color:var(--muted);font-size:12px;margin-top:2px;}
-.ns-cycle .card .period{margin-top:10px;font-size:13px;color:var(--text);}
-.ns-cycle .card .period b{color:var(--c);}
-.ns-cycle .card .drive{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.6;}
-.ns-cycle .card .stage-tag{
-    margin-top:10px;display:inline-flex;align-items:center;gap:6px;
-    font-size:12px;border:1px solid var(--line);border-radius:999px;
-    padding:4px 10px;color:var(--c);background:rgba(255,255,255,.03);
-  }
-.ns-cycle .card .now-pos{margin-top:8px;font-size:12px;color:var(--text);line-height:1.6;}
-.ns-cycle .card .now-pos b{color:var(--c);}
-.ns-cycle .dot{width:7px;height:7px;border-radius:50%;background:var(--c);display:inline-block;}
-@media (max-width:860px){.ns-cycle .legend{grid-template-columns:repeat(2,1fr);}
-.ns-cycle header h1{font-size:21px;}
-.ns-cycle .clock{margin-left:0;width:100%;}}
-@media (max-width:520px){.ns-cycle .legend{grid-template-columns:1fr;}}
-.ns-house *{box-sizing:border-box;margin:0;padding:0}
-.ns-house{
-    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-    background:linear-gradient(160deg,#0b1120,#0f172a 40%,#111c33);
-    color:var(--txt); min-height:100vh; line-height:1.55;
-  }
-.ns-house .wrap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
-.ns-house header h1{font-size:26px;font-weight:800;letter-spacing:.5px}
-.ns-house header p{color:var(--sub);margin-top:8px;font-size:14px}
-.ns-house .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.ns-house .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--sub)}
-.ns-house .chip b{color:var(--txt)}
-.ns-house .formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0}
-.ns-house .fcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.ns-house .fcard h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
-.ns-house .fcard .formula{font-size:16px;font-weight:700;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
-.ns-house .fcard .range{font-size:13.5px}
-.ns-house .tag-ok{color:var(--ok);font-weight:700}
-.ns-house .note{background:#1a2333;border-left:3px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--sub);margin-top:14px}
-.ns-house .note b{color:var(--txt)}
-.ns-house .timeline{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:22px 0}
-.ns-house .tl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ns-house .tl-year{font-size:30px;font-weight:800}
-.ns-house .tl-year small{font-size:13px;color:var(--sub);font-weight:500;margin-left:8px}
-.ns-house .nav-btns{display:flex;gap:10px}
-.ns-house .nav-btns button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:18px;cursor:pointer;transition:.15s}
-.ns-house .nav-btns button:hover{background:#334155}
-.ns-house .nav-btns button:disabled{opacity:.35;cursor:not-allowed}
-.ns-house .track{position:relative;margin:22px 6px 8px}
-.ns-house .track .rail{position:absolute;top:13px;left:0;right:0;height:4px;background:var(--line);border-radius:4px}
-.ns-house .track .fill{position:absolute;top:13px;left:0;height:4px;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:4px}
-.ns-house .nodes{display:flex;justify-content:space-between;position:relative}
-.ns-house .node{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;color:var(--sub)}
-.ns-house .node .dot{width:26px;height:26px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;transition:.15s}
-.ns-house .node .lbl{font-size:12px}
-.ns-house .node.active .dot{background:#3b82f6;border-color:#60a5fa;color:#fff;transform:scale(1.12)}
-.ns-house .node.active .lbl{color:var(--txt);font-weight:700}
-.ns-house .node:hover .dot{border-color:#60a5fa}
-.ns-house input[type=range]{width:100%;margin-top:16px;-webkit-appearance:none;background:transparent}
-.ns-house input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:6px}
-.ns-house input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#60a5fa;border:3px solid #fff;margin-top:-7px;cursor:pointer}
-.ns-house input[type=range]::-moz-range-track{height:6px;background:var(--line);border-radius:6px}
-.ns-house input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#60a5fa;border:3px solid #fff;cursor:pointer}
-.ns-house .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
-.ns-house .ccard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden}
-.ns-house .ccard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc)}
-.ns-house .cc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.ns-house .cc-name{font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px}
-.ns-house .cc-dot{width:12px;height:12px;border-radius:50%;background:var(--cc)}
-.ns-house .big{font-size:26px;font-weight:800}
-.ns-house .big small{font-size:12px;color:var(--sub);font-weight:500}
-.ns-house .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px dashed var(--line);font-size:13.5px}
-.ns-house .row .k{color:var(--sub)}
-.ns-house .val{font-weight:700}
-.ns-house .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.ns-house .pill.ok{background:rgba(34,197,94,.15);color:var(--ok)}
-.ns-house .pill.bad{background:rgba(239,68,68,.15);color:var(--bad)}
-.ns-house .pill.warn{background:rgba(245,158,11,.15);color:var(--warn)}
-.ns-house .bar{height:7px;border-radius:6px;background:var(--panel2);margin-top:12px;overflow:hidden}
-.ns-house .bar i{display:block;height:100%;border-radius:6px;background:var(--cc)}
-.ns-house .tgt{margin-top:12px;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.ns-house .tgt-head{font-size:12px;color:var(--sub);margin-bottom:6px}
-.ns-house .tgt-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12.5px}
-.ns-house .tgt-row .lab{color:var(--sub)}
-.ns-house .tgt-row .num{font-weight:700}
-.ns-house .drop{color:var(--bad);font-weight:700}
-.ns-house .drop small{color:var(--sub);font-weight:500}
-.ns-house .tgt-sub{font-size:11px;color:var(--sub);margin-top:6px;line-height:1.5}
-.ns-house .drop-bars{display:grid;gap:16px;margin-top:8px}
-.ns-house .dbar{display:grid;grid-template-columns:54px 1fr 130px;align-items:center;gap:12px}
-.ns-house .dbar .nm{font-size:14px;font-weight:700}
-.ns-house .dbar .track2{height:22px;background:var(--panel2);border-radius:8px;overflow:hidden}
-.ns-house .dbar .track2 i{display:block;height:100%;border-radius:8px}
-.ns-house .dbar .val{font-size:13px;color:var(--sub);text-align:right}
-.ns-house .dbar .val b{color:var(--txt);font-size:14px}
-@media(max-width:560px){.ns-house .dbar{grid-template-columns:44px 1fr 104px;gap:8px}}
-.ns-house .chart-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
-.ns-house .chart-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-.ns-house .chart-head h3{font-size:16px}
-.ns-house .seg{display:flex;background:var(--panel2);border-radius:10px;padding:3px}
-.ns-house .seg button{border:none;background:none;color:var(--sub);padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer}
-.ns-house .seg button.active{background:#3b82f6;color:#fff}
-.ns-house svg{width:100%;height:auto;display:block}
-.ns-house .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--sub)}
-.ns-house .legend span{display:inline-flex;align-items:center;gap:6px}
-.ns-house .legend i{width:12px;height:3px;border-radius:3px;display:inline-block}
-.ns-house .analysis{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:22px}
-.ns-house .analysis h3{font-size:17px;margin-bottom:12px}
-.ns-house .analysis ul{padding-left:18px;display:grid;gap:10px;font-size:14px;color:#cbd5e1}
-.ns-house .analysis b{color:var(--txt)}
-.ns-house .src{margin-top:22px;font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:560px){.ns-house header h1{font-size:21px}
-.ns-house .tl-year{font-size:24px}
-.ns-house .node .lbl{font-size:11px}}
-.ns-rate *{box-sizing:border-box;margin:0;padding:0}
-.ns-rate{background:var(--bg);color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:24px 16px 40px}
-.ns-rate .wrap{max-width:1180px;margin:0 auto}
-.ns-rate header{margin-bottom:20px}
-.ns-rate header h1{font-size:24px;font-weight:700;letter-spacing:.5px}
-.ns-rate header p{margin-top:8px;color:var(--sub);font-size:14px;line-height:1.7}
-.ns-rate .legend-note{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--sub)}
-.ns-rate .legend-note span{display:inline-flex;align-items:center;gap:6px}
-.ns-rate .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.ns-rate .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.ns-rate .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.ns-rate .card.full{grid-column:1 / -1}
-.ns-rate .card h2{font-size:16px;font-weight:600;margin-bottom:4px}
-.ns-rate .card .desc{font-size:12.5px;color:var(--sub);margin-bottom:10px;line-height:1.6}
-.ns-rate .chart{width:100%;height:340px}
-.ns-rate .chart.tall{height:380px}
-.ns-rate table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
-.ns-rate th, .ns-rate td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
-.ns-rate th{color:var(--sub);font-weight:500}
-.ns-rate td:first-child, .ns-rate th:first-child{text-align:left}
-.ns-rate .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
-.ns-rate .t-up{color:var(--up);background:rgba(34,197,94,.12)}
-.ns-rate .t-down{color:var(--down);background:rgba(239,68,68,.12)}
-.ns-rate .t-flat{color:var(--flat);background:rgba(148,163,184,.12)}
-.ns-rate .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
-.ns-rate .flow .f{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px}
-.ns-rate .flow .f h3{font-size:14px;margin-bottom:8px}
-.ns-rate .flow .f ul{list-style:none;font-size:12.5px;color:var(--sub);line-height:1.9}
-.ns-rate .flow .f li::before{content:"· ";color:var(--text)}
-.ns-rate .chain{margin-top:6px}
-.ns-rate .chain-head{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:8px;margin-bottom:10px}
-.ns-rate .chain-head div{font-size:12px;color:var(--sub);text-align:center}
-.ns-rate .chain-row{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;gap:8px;align-items:stretch;margin-bottom:12px}
-.ns-rate .chain-box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.ns-rate .chain-box h4{font-size:13.5px;margin-bottom:6px}
-.ns-rate .chain-box p{font-size:12px;color:var(--sub);line-height:1.7}
-.ns-rate .chain-box ul{list-style:none;font-size:12px;color:var(--sub);line-height:1.8}
-.ns-rate .chain-box li::before{content:"· ";color:var(--text)}
-.ns-rate .arrow{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:20px}
-.ns-rate .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-bottom:6px}
-.ns-rate .p-fed{background:rgba(96,165,250,.15);color:#60a5fa}
-.ns-rate .p-fx{background:rgba(245,158,11,.15);color:#f59e0b}
-.ns-rate .p-dom{background:rgba(168,85,247,.15);color:#c084fc}
-.ns-rate footer{margin-top:22px;font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
-@media(max-width:820px){.ns-rate .grid{grid-template-columns:1fr}
-.ns-rate .flow{grid-template-columns:1fr}}
+    .mk-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
 
-.ns-feedback .fb-card{background:var(--panel,#1e293b);border:1px solid var(--line,#334155);border-radius:18px;padding:24px;max-width:720px;margin:0 auto}
-.ns-feedback .fb-card h2{font-size:20px;font-weight:800;margin-bottom:6px}
-.ns-feedback .fb-desc{color:var(--sub,#94a3b8);font-size:13.5px;margin-bottom:20px}
-.ns-feedback .fb-row{margin-bottom:18px}
-.ns-feedback .fb-label{display:block;font-size:13.5px;color:var(--sub,#94a3b8);margin-bottom:8px}
-.ns-feedback .fb-options{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
-.ns-feedback .fb-opt{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--txt,#e2e8f0);cursor:pointer}
-.ns-feedback .fb-opt input{accent-color:#2563eb;width:15px;height:15px}
-.ns-feedback .fb-input{width:100%;background:#0b1220;border:1px solid var(--line,#334155);border-radius:12px;padding:11px 14px;color:var(--txt,#e2e8f0);font-size:14.5px;font-family:inherit}
-.ns-feedback .fb-input + .fb-input{margin-top:10px}
-.ns-feedback .fb-input::placeholder{color:#64748b}
-.ns-feedback .fb-textarea{width:100%;background:#0b1220;border:1px solid var(--line,#334155);border-radius:12px;padding:12px 14px;color:var(--txt,#e2e8f0);font-size:14.5px;font-family:inherit;resize:vertical;line-height:1.6}
-.ns-feedback .fb-textarea::placeholder{color:#64748b}
-.ns-feedback .fb-submit{background:#2563eb;border:1px solid #3b82f6;color:#fff;font-weight:700;font-size:15px;padding:12px 32px;border-radius:12px;cursor:pointer;font-family:inherit;transition:.15s}
-.ns-feedback .fb-submit:hover{background:#1d4ed8}
-.ns-feedback .fb-submit:disabled{opacity:.5;cursor:not-allowed}
-.ns-feedback .fb-tip{margin-top:14px;text-align:center;font-size:15px;font-weight:700;color:#22c55e}
-.ns-feedback .fb-tip.warn{color:#f59e0b}
-.ns-feedback .fb-err{margin-top:10px;font-size:13px;color:#ef4444}
-@media(max-width:560px){.ns-feedback .fb-card{padding:18px}}
+    .mk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px
+    }
 
+    .mk-grid.mk-fx {
+      grid-template-columns: repeat(4, 1fr)
+    }
 
-.ns-market{max-width:1080px;margin:0 auto}
-.mk-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.mk-head h2{font-size:20px;font-weight:800}
-.mk-desc{color:var(--sub,#94a3b8);font-size:13.5px;margin-top:4px}
-.mk-btn{background:#2563eb;border:1px solid #3b82f6;color:#fff;font-weight:700;padding:10px 22px;border-radius:12px;cursor:pointer;font-family:inherit;transition:.15s}
-.mk-btn:hover{background:#1d4ed8}
-.mk-btn:disabled{opacity:.5;cursor:not-allowed}
-.mk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
-.mk-grid.mk-fx{grid-template-columns:repeat(4,1fr)}
-.mk-card{background:var(--panel,#1e293b);border:1px solid var(--line,#334155);border-radius:18px;padding:20px}
-.mk-card-title{font-size:13px;color:var(--sub,#94a3b8);margin-bottom:10px}
-.mk-big{font-size:30px;font-weight:900;letter-spacing:.5px}
-.mk-mid{font-size:22px;font-weight:800}
-.mk-sub{margin-top:8px;font-size:13px;color:#94a3b8}
-.mk-gold .mk-big{color:#f5b942}
-.mk-cngold .mk-big{color:#fbbf24}
-.mk-foot{margin-top:6px;font-size:12.5px;color:#64748b;line-height:1.6}
-.mk-stock-head{margin:22px 0 14px}
-.mk-stock-head h3{font-size:17px;font-weight:800}
-.mk-stock-head .mk-desc{margin-top:4px}
-.mk-stock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.mk-stock{background:var(--panel,#1e293b);border:1px solid var(--line,#334155);border-radius:18px;padding:18px}
-.mk-stock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.mk-stock-name{font-size:14px;font-weight:700}
-.mk-stock-region{font-size:12px;color:#94a3b8}
-.mk-stock-pt{font-size:23px;font-weight:800;letter-spacing:.3px}
-.mk-stock-chg{margin-top:6px;font-size:13.5px;font-weight:700}
-.mk-up{color:#ef4444}
-.mk-down{color:#22c55e}
-@media(max-width:860px){.mk-stock-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.mk-stock-grid{grid-template-columns:1fr}}
-@media(max-width:860px){.mk-grid.mk-fx{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.mk-grid{grid-template-columns:1fr}.mk-grid.mk-fx{grid-template-columns:1fr}}
+    .mk-card {
+      background: var(--panel, #1e293b);
+      border: 1px solid var(--line, #334155);
+      border-radius: 18px;
+      padding: 20px
+    }
 
-</style>
+    .mk-card-title {
+      font-size: 13px;
+      color: var(--sub, #94a3b8);
+      margin-bottom: 10px
+    }
 
-<script>
-// ===== cycle =====
-(function(){
+    .mk-big {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: .5px
+    }
 
-const TMAX = 110;      // 画布时间跨度（年）
-const T_NOW = 60;      // 固定当前时间线位置（年）
-const YEAR_NOW = 2026; // 当前线对应的实际年份
+    .mk-mid {
+      font-size: 22px;
+      font-weight: 800
+    }
 
-// t（相对年）→ 实际年份
-function yearOf(t){ return YEAR_NOW + Math.round(t - T_NOW); }
+    .mk-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #94a3b8
+    }
 
-const CYCLES = [
-  {
-    name:"基钦周期", alias:"库存周期", period:3.5, color:"#38bdf8",
-    phase:1.102,   // 谷底右侧抬头，视觉向上走
-    currentStage:"复苏 · 底部抬头 ↑",
-    nowPos:"库存波动触底后回升，短期行业景气边际改善。",
-    drive:"管库存波动，判断短期行业景气与跳槽时机，当前已从底部抬头、向上回升。"
-  },
-  {
-    name:"朱格拉周期", alias:"设备周期", period:10, color:"#34d399",
-    phase:-2.600,  // 上升段，视觉向上走
-    currentStage:"繁荣 · 新赛道向上 ↑",
-    nowPos:"传统产能更新偏慢，算力、机器人、新能源等新设备赛道向上。",
-    drive:"管厂房、设备更新，关乎赛道选择；算力、机器人、新能源等新赛道向上。"
-  },
-  {
-    name:"库兹涅茨周期", alias:"地产周期", period:20, color:"#fbbf24",
-    phase:-0.550,  // 下降段，视觉向下走
-    currentStage:"衰退 · 下半场分化 ↓",
-    nowPos:"地产走下半场，楼市分化，一线偏稳、二三线偏弱。",
-    drive:"绑定城镇化、房地产，牵动数十个上下游行业；现走下半场，楼市分化，一线偏稳、二三线偏弱。"
-  },
-  {
-    name:"康波周期", alias:"技术周期", period:55, color:"#c084fc",
-    phase:-0.021,  // 低位缓降磨底
-    currentStage:"萧条 · 红利耗尽 ↓",
-    nowPos:"上一轮技术红利逐步耗尽，长期增长放缓，等待新技术突破。",
-    drive:"由技术革命驱动，一项新技术带动一轮长期增长；技术红利耗尽后增长放缓。"
-  }
-];
+    .mk-gold .mk-big {
+      color: #f5b942
+    }
 
-// 阶段文案映射
-const STAGES = {
-  recovery:  { label:"复苏 · 底部抬头", text:"触底后回升，短期景气边际改善。" },
-  boom:      { label:"繁荣 · 上行",     text:"景气上行，赛道扩张，需求走强。" },
-  recession: { label:"衰退 · 下行",     text:"动能回落，行业开始分化。" },
-  depression:{ label:"萧条 · 探底",     text:"底部磨底，等待下一轮转机。" }
-};
+    .mk-cngold .mk-big {
+      color: #fbbf24
+    }
 
-// 图例卡片（阶段与位置随拖动线实时更新）
-const legendEl = document.getElementById("c-legend");
-CYCLES.forEach((c,i)=>{
-  const card = document.createElement("div");
-  card.className = "card";
-  card.style.setProperty("--c", c.color);
-  card.innerHTML = `
+    .mk-foot {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.6
+    }
+
+    .mk-stock-head {
+      margin: 22px 0 14px
+    }
+
+    .mk-stock-head h3 {
+      font-size: 17px;
+      font-weight: 800
+    }
+
+    .mk-stock-head .mk-desc {
+      margin-top: 4px
+    }
+
+    .mk-stock-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    .mk-stock {
+      background: var(--panel, #1e293b);
+      border: 1px solid var(--line, #334155);
+      border-radius: 18px;
+      padding: 18px
+    }
+
+    .mk-stock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .mk-stock-name {
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .mk-stock-region {
+      font-size: 12px;
+      color: #94a3b8
+    }
+
+    .mk-stock-pt {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .3px
+    }
+
+    .mk-stock-chg {
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 700
+    }
+
+    .mk-up {
+      color: #ef4444
+    }
+
+    .mk-down {
+      color: #22c55e
+    }
+
+    @media(max-width:860px) {
+      .mk-stock-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .mk-stock-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:860px) {
+      .mk-grid.mk-fx {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .mk-grid {
+        grid-template-columns: 1fr
+      }
+
+      .mk-grid.mk-fx {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+
+  <script>
+    // ===== cycle =====
+    (function () {
+
+      const TMAX = 110;      // 画布时间跨度（年）
+      const T_NOW = 60;      // 固定当前时间线位置（年）
+      const YEAR_NOW = 2026; // 当前线对应的实际年份
+
+      // t（相对年）→ 实际年份
+      function yearOf(t) {return YEAR_NOW + Math.round(t - T_NOW);}
+
+      const CYCLES = [
+        {
+          name: "基钦周期", alias: "库存周期", period: 3.5, color: "#38bdf8",
+          phase: 1.102,   // 谷底右侧抬头，视觉向上走
+          currentStage: "复苏 · 底部抬头 ↑",
+          nowPos: "库存波动触底后回升，短期行业景气边际改善。",
+          drive: "管库存波动，判断短期行业景气与跳槽时机，当前已从底部抬头、向上回升。"
+        },
+        {
+          name: "朱格拉周期", alias: "设备周期", period: 10, color: "#34d399",
+          phase: -2.600,  // 上升段，视觉向上走
+          currentStage: "繁荣 · 新赛道向上 ↑",
+          nowPos: "传统产能更新偏慢，算力、机器人、新能源等新设备赛道向上。",
+          drive: "管厂房、设备更新，关乎赛道选择；算力、机器人、新能源等新赛道向上。"
+        },
+        {
+          name: "库兹涅茨周期", alias: "地产周期", period: 20, color: "#fbbf24",
+          phase: -0.550,  // 下降段，视觉向下走
+          currentStage: "衰退 · 下半场分化 ↓",
+          nowPos: "地产走下半场，楼市分化，一线偏稳、二三线偏弱。",
+          drive: "绑定城镇化、房地产，牵动数十个上下游行业；现走下半场，楼市分化，一线偏稳、二三线偏弱。"
+        },
+        {
+          name: "康波周期", alias: "技术周期", period: 55, color: "#c084fc",
+          phase: -0.021,  // 低位缓降磨底
+          currentStage: "萧条 · 红利耗尽 ↓",
+          nowPos: "上一轮技术红利逐步耗尽，长期增长放缓，等待新技术突破。",
+          drive: "由技术革命驱动，一项新技术带动一轮长期增长；技术红利耗尽后增长放缓。"
+        }
+      ];
+
+      // 阶段文案映射
+      const STAGES = {
+        recovery: {label: "复苏 · 底部抬头", text: "触底后回升，短期景气边际改善。"},
+        boom: {label: "繁荣 · 上行", text: "景气上行，赛道扩张，需求走强。"},
+        recession: {label: "衰退 · 下行", text: "动能回落，行业开始分化。"},
+        depression: {label: "萧条 · 探底", text: "底部磨底，等待下一轮转机。"}
+      };
+
+      // 图例卡片（阶段与位置随拖动线实时更新）
+      const legendEl = document.getElementById("c-legend");
+      CYCLES.forEach((c, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.setProperty("--c", c.color);
+        card.innerHTML = `
     <div class="name"><span class="dot"></span> ${c.name}</div>
     <div class="alias">${c.alias}</div>
     <div class="period">一轮约 <b>${c.period} 年</b></div>
     <div class="stage-tag" id="c-tag-${i}">—</div>
     <div class="now-pos" id="c-pos-${i}">—</div>
     <div class="drive">${c.drive}</div>`;
-  legendEl.appendChild(card);
-});
+        legendEl.appendChild(card);
+      });
 
-const canvas = document.getElementById("c-chart");
-const ctx = canvas.getContext("2d");
-let W = 0, H = 0, DPR = Math.max(1, window.devicePixelRatio || 1);
+      const canvas = document.getElementById("c-chart");
+      const ctx = canvas.getContext("2d");
+      let W = 0, H = 0, DPR = Math.max(1, window.devicePixelRatio || 1);
 
-function resize(){
-  const box = canvas.parentElement;
-  const cssW = box.clientWidth;
-  const cssH = Math.max(380, Math.min(540, cssW * 0.54));
-  canvas.style.height = cssH + "px";
-  W = cssW; H = cssH;
-  canvas.width = Math.round(W * DPR);
-  canvas.height = Math.round(H * DPR);
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-}
-window.addEventListener("resize", resize);
-resize();
+      function resize() {
+        const box = canvas.parentElement;
+        const cssW = box.clientWidth;
+        const cssH = Math.max(380, Math.min(540, cssW * 0.54));
+        canvas.style.height = cssH + "px";
+        W = cssW; H = cssH;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
 
-const BASE = [0.20, 0.40, 0.60, 0.80];
-const AMP = 0.08;
+      const BASE = [0.20, 0.40, 0.60, 0.80];
+      const AMP = 0.08;
 
-function yOf(cyc, i, t){
-  const phase = 2 * Math.PI * (t / cyc.period) + cyc.phase;
-  return BASE[i] * H + Math.sin(phase) * AMP * H;
-}
+      function yOf(cyc, i, t) {
+        const phase = 2 * Math.PI * (t / cyc.period) + cyc.phase;
+        return BASE[i] * H + Math.sin(phase) * AMP * H;
+      }
 
-// 阶段判定（canvas y 向下：cos<0 视觉上升，cos>0 视觉下降）
-function stageOf(cyc, t){
-  const phase = 2 * Math.PI * (t / cyc.period) + cyc.phase;
-  const s = Math.sin(phase);
-  const cos = Math.cos(phase);
-  const dir = cos < 0 ? "↑" : "↓";
-  let key;
-  if (cos < 0 && s > 0) key = "recovery";
-  else if (cos < 0 && s <= 0) key = "boom";
-  else if (cos >= 0 && s <= 0) key = "recession";
-  else key = "depression";
-  return { key, label: STAGES[key].label, dir };
-}
+      // 阶段判定（canvas y 向下：cos<0 视觉上升，cos>0 视觉下降）
+      function stageOf(cyc, t) {
+        const phase = 2 * Math.PI * (t / cyc.period) + cyc.phase;
+        const s = Math.sin(phase);
+        const cos = Math.cos(phase);
+        const dir = cos < 0 ? "↑" : "↓";
+        let key;
+        if (cos < 0 && s > 0) key = "recovery";
+        else if (cos < 0 && s <= 0) key = "boom";
+        else if (cos >= 0 && s <= 0) key = "recession";
+        else key = "depression";
+        return {key, label: STAGES[key].label, dir};
+      }
 
-let nowT = T_NOW;     // 可拖动线位置
-let playing = true;
-let speed = 1;
-let last = performance.now();
-let pulse = 0;
-let dragging = false;
+      let nowT = T_NOW;     // 可拖动线位置
+      let playing = true;
+      let speed = 1;
+      let last = performance.now();
+      let pulse = 0;
+      let dragging = false;
 
-const playBtn = document.getElementById("c-playBtn");
-const resetBtn = document.getElementById("c-resetBtn");
-const speedEl = document.getElementById("c-speed");
-const clockEl = document.getElementById("c-clock");
+      const playBtn = document.getElementById("c-playBtn");
+      const resetBtn = document.getElementById("c-resetBtn");
+      const speedEl = document.getElementById("c-speed");
+      const clockEl = document.getElementById("c-clock");
 
-playBtn.addEventListener("click", ()=>{
-  playing = !playing;
-  playBtn.textContent = playing ? "暂停" : "播放";
-});
-resetBtn.addEventListener("click", ()=>{ nowT = T_NOW; });
-speedEl.addEventListener("input", ()=>{ speed = parseFloat(speedEl.value); });
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "暂停" : "播放";
+      });
+      resetBtn.addEventListener("click", () => {nowT = T_NOW;});
+      speedEl.addEventListener("input", () => {speed = parseFloat(speedEl.value);});
 
-function xOf(t){ return (t / TMAX) * W; }
+      function xOf(t) {return (t / TMAX) * W;}
 
-// ---- 拖拽交互（作用于可拖动线，按年取整） ----
-function tFromEvent(e){
-  const rect = canvas.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const t = (x / rect.width) * TMAX;
-  return Math.round(Math.max(0, Math.min(TMAX, t)));
-}
-canvas.addEventListener("pointerdown", (e)=>{
-  dragging = true;
-  canvas.classList.remove("grab");
-  canvas.classList.add("grabbing");
-  try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
-  nowT = tFromEvent(e);
-  playing = false;
-  playBtn.textContent = "播放";
-});
-canvas.addEventListener("pointermove", (e)=>{
-  if (!dragging) return;
-  nowT = tFromEvent(e);
-});
-function endDrag(e){
-  if (!dragging) return;
-  dragging = false;
-  canvas.classList.remove("grabbing");
-  canvas.classList.add("grab");
-  try{ canvas.releasePointerCapture(e.pointerId); }catch(err){}
-}
-canvas.addEventListener("pointerup", endDrag);
-canvas.addEventListener("pointercancel", endDrag);
+      // ---- 拖拽交互（作用于可拖动线，按年取整） ----
+      function tFromEvent(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const t = (x / rect.width) * TMAX;
+        return Math.round(Math.max(0, Math.min(TMAX, t)));
+      }
+      canvas.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        canvas.classList.remove("grab");
+        canvas.classList.add("grabbing");
+        try {canvas.setPointerCapture(e.pointerId);} catch (err) { }
+        nowT = tFromEvent(e);
+        playing = false;
+        playBtn.textContent = "播放";
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        nowT = tFromEvent(e);
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        canvas.classList.remove("grabbing");
+        canvas.classList.add("grab");
+        try {canvas.releasePointerCapture(e.pointerId);} catch (err) { }
+      }
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
 
-function drawGrid(){
-  ctx.save();
-  ctx.strokeStyle = "rgba(255,255,255,.06)";
-  ctx.lineWidth = 1;
-  BASE.forEach(b=>{
-    ctx.beginPath();
-    ctx.moveTo(0, b*H);
-    ctx.lineTo(W, b*H);
-    ctx.stroke();
-  });
-  ctx.fillStyle = "#8b97b5";
-  ctx.font = "11px 'Noto Sans SC',sans-serif";
-  for(let yr=0; yr<=TMAX; yr+=20){
-    const x = xOf(yr);
-    ctx.beginPath();
-    ctx.moveTo(x, 14);
-    ctx.lineTo(x, H-10);
-    ctx.strokeStyle = "rgba(255,255,255,.05)";
-    ctx.stroke();
-    ctx.fillText(yearOf(yr) + "年", x + 4, H - 6);
-  }
-  ctx.restore();
-}
+      function drawGrid() {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,.06)";
+        ctx.lineWidth = 1;
+        BASE.forEach(b => {
+          ctx.beginPath();
+          ctx.moveTo(0, b * H);
+          ctx.lineTo(W, b * H);
+          ctx.stroke();
+        });
+        ctx.fillStyle = "#8b97b5";
+        ctx.font = "11px 'Noto Sans SC',sans-serif";
+        for (let yr = 0; yr <= TMAX; yr += 20) {
+          const x = xOf(yr);
+          ctx.beginPath();
+          ctx.moveTo(x, 14);
+          ctx.lineTo(x, H - 10);
+          ctx.strokeStyle = "rgba(255,255,255,.05)";
+          ctx.stroke();
+          ctx.fillText(yearOf(yr) + "年", x + 4, H - 6);
+        }
+        ctx.restore();
+      }
 
-function drawCurve(cyc, i){
-  ctx.save();
-  ctx.strokeStyle = cyc.color;
-  ctx.lineWidth = 2.2;
-  ctx.globalAlpha = 0.85;
-  ctx.beginPath();
-  for(let tt=0; tt<=TMAX; tt+=0.25){
-    const x = xOf(tt);
-    const y = yOf(cyc, i, tt);
-    if (tt===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-  }
-  ctx.stroke();
-  ctx.restore();
-}
+      function drawCurve(cyc, i) {
+        ctx.save();
+        ctx.strokeStyle = cyc.color;
+        ctx.lineWidth = 2.2;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        for (let tt = 0; tt <= TMAX; tt += 0.25) {
+          const x = xOf(tt);
+          const y = yOf(cyc, i, tt);
+          if (tt === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
 
-// 固定当前时间线（白色实线）+ 现状实心圆点
-function drawNowLine(){
-  const x = xOf(T_NOW);
-  ctx.save();
-  ctx.strokeStyle = "rgba(255,255,255,.85)";
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(x, 16);
-  ctx.lineTo(x, H-12);
-  ctx.stroke();
-  ctx.fillStyle = "#fff";
-  ctx.font = "600 12px 'Noto Sans SC',sans-serif";
-  const label = "当前 · " + YEAR_NOW + "年";
-  const lw = ctx.measureText(label).width;
-  let lx = x + 6;
-  if (lx + lw > W - 4) lx = x - lw - 6;
-  ctx.fillText(label, lx, 26);
-  ctx.restore();
+      // 固定当前时间线（白色实线）+ 现状实心圆点
+      function drawNowLine() {
+        const x = xOf(T_NOW);
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,.85)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x, 16);
+        ctx.lineTo(x, H - 12);
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.font = "600 12px 'Noto Sans SC',sans-serif";
+        const label = "当前 · " + YEAR_NOW + "年";
+        const lw = ctx.measureText(label).width;
+        let lx = x + 6;
+        if (lx + lw > W - 4) lx = x - lw - 6;
+        ctx.fillText(label, lx, 26);
+        ctx.restore();
 
-  CYCLES.forEach((cyc, i)=>{
-    const y = yOf(cyc, i, T_NOW);
-    const r = 8;
-    const ringR = r + 7 + Math.sin(pulse)*3;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, ringR, 0, Math.PI*2);
-    ctx.fillStyle = cyc.color + "33";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI*2);
-    ctx.fillStyle = cyc.color;
-    ctx.fill();
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = "#fff";
-    ctx.stroke();
-    // 现状阶段标签（右侧）
-    ctx.fillStyle = cyc.color;
-    ctx.font = "600 11px 'Noto Sans SC',sans-serif";
-    let tx = x + 14;
-    const tw = ctx.measureText(cyc.currentStage).width;
-    if (tx + tw > W - 4) tx = x - tw - 14;
-    ctx.fillText(cyc.currentStage, tx, y + 4);
-    ctx.restore();
-  });
-}
+        CYCLES.forEach((cyc, i) => {
+          const y = yOf(cyc, i, T_NOW);
+          const r = 8;
+          const ringR = r + 7 + Math.sin(pulse) * 3;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, ringR, 0, Math.PI * 2);
+          ctx.fillStyle = cyc.color + "33";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = cyc.color;
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = "#fff";
+          ctx.stroke();
+          // 现状阶段标签（右侧）
+          ctx.fillStyle = cyc.color;
+          ctx.font = "600 11px 'Noto Sans SC',sans-serif";
+          let tx = x + 14;
+          const tw = ctx.measureText(cyc.currentStage).width;
+          if (tx + tw > W - 4) tx = x - tw - 14;
+          ctx.fillText(cyc.currentStage, tx, y + 4);
+          ctx.restore();
+        });
+      }
 
-// 可拖动时间线（蓝色虚线）+ 实时阶段圆点
-function drawDragLine(){
-  const x = xOf(nowT);
-  ctx.save();
-  ctx.strokeStyle = "#38bdf8";
-  ctx.globalAlpha = 0.7;
-  ctx.setLineDash([6,5]);
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(x, 16);
-  ctx.lineTo(x, H-12);
-  ctx.stroke();
-  // 顶部年份标签
-  ctx.fillStyle = "#38bdf8";
-  ctx.font = "600 12px 'Noto Sans SC',sans-serif";
-  const ylabel = yearOf(nowT) + "年";
-  const yw = ctx.measureText(ylabel).width;
-  let yx = x - yw - 6;
-  if (yx < 4) yx = x + 6;
-  ctx.fillText(ylabel, yx, 26);
-  ctx.restore();
+      // 可拖动时间线（蓝色虚线）+ 实时阶段圆点
+      function drawDragLine() {
+        const x = xOf(nowT);
+        ctx.save();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.globalAlpha = 0.7;
+        ctx.setLineDash([6, 5]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x, 16);
+        ctx.lineTo(x, H - 12);
+        ctx.stroke();
+        // 顶部年份标签
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "600 12px 'Noto Sans SC',sans-serif";
+        const ylabel = yearOf(nowT) + "年";
+        const yw = ctx.measureText(ylabel).width;
+        let yx = x - yw - 6;
+        if (yx < 4) yx = x + 6;
+        ctx.fillText(ylabel, yx, 26);
+        ctx.restore();
 
-  CYCLES.forEach((cyc, i)=>{
-    const y = yOf(cyc, i, nowT);
-    const r = 6;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI*2);
-    ctx.fillStyle = cyc.color + "55";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#38bdf8";
-    ctx.stroke();
-    const st = stageOf(cyc, nowT);
-    const tag = st.label + " " + st.dir;
-    ctx.fillStyle = "#38bdf8";
-    ctx.font = "600 11px 'Noto Sans SC',sans-serif";
-    const tw = ctx.measureText(tag).width;
-    let tx = x - tw - 14;
-    if (tx < 4) tx = x + 14;
-    ctx.fillText(tag, tx, y + 4);
-    ctx.restore();
-  });
-}
+        CYCLES.forEach((cyc, i) => {
+          const y = yOf(cyc, i, nowT);
+          const r = 6;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = cyc.color + "55";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#38bdf8";
+          ctx.stroke();
+          const st = stageOf(cyc, nowT);
+          const tag = st.label + " " + st.dir;
+          ctx.fillStyle = "#38bdf8";
+          ctx.font = "600 11px 'Noto Sans SC',sans-serif";
+          const tw = ctx.measureText(tag).width;
+          let tx = x - tw - 14;
+          if (tx < 4) tx = x + 14;
+          ctx.fillText(tag, tx, y + 4);
+          ctx.restore();
+        });
+      }
 
-function updateCards(){
-  CYCLES.forEach((c,i)=>{
-    const st = stageOf(c, nowT);
-    const tag = document.getElementById("c-tag-"+i);
-    const pos = document.getElementById("c-pos-"+i);
-    if (tag) tag.textContent = yearOf(nowT) + " 当前：" + st.label + " " + st.dir;
-    if (pos) pos.innerHTML = "当前位置：<b>" + STAGES[st.key].text + "</b>";
-  });
-}
+      function updateCards() {
+        CYCLES.forEach((c, i) => {
+          const st = stageOf(c, nowT);
+          const tag = document.getElementById("c-tag-" + i);
+          const pos = document.getElementById("c-pos-" + i);
+          if (tag) tag.textContent = yearOf(nowT) + " 当前：" + st.label + " " + st.dir;
+          if (pos) pos.innerHTML = "当前位置：<b>" + STAGES[st.key].text + "</b>";
+        });
+      }
 
-function frame(now){
-  const dt = (now - last) / 1000;
-  last = now;
-  if (playing && !dragging){
-    nowT += dt * speed * 6;
-    if (nowT > TMAX) nowT = 0;
-  }
-  pulse += dt * 3;
+      function frame(now) {
+        const dt = (now - last) / 1000;
+        last = now;
+        if (playing && !dragging) {
+          nowT += dt * speed * 6;
+          if (nowT > TMAX) nowT = 0;
+        }
+        pulse += dt * 3;
 
-  ctx.clearRect(0,0,W,H);
-  drawGrid();
-  CYCLES.forEach((c,i)=>drawCurve(c,i));
-  drawNowLine();
-  drawDragLine();
-  clockEl.textContent = yearOf(nowT) + "年";
-  updateCards();
+        ctx.clearRect(0, 0, W, H);
+        drawGrid();
+        CYCLES.forEach((c, i) => drawCurve(c, i));
+        drawNowLine();
+        drawDragLine();
+        clockEl.textContent = yearOf(nowT) + "年";
+        updateCards();
 
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
 
-})();
-// ===== house =====
-(function(){
+    })();
+    // ===== house =====
+    (function () {
 
-// ====== 数据（二手住宅综合口径）======
-// price=房价(元/㎡) rent=月租金(元/㎡·月) sale_ratio=租售比(月) return=回报率(%)
-const DATA = {
-  "北京": {color:"var(--bj)", hex:"#e05656", rows:[
-    {year:2019,price:58000,rent:77.3,sale_ratio:750,return:1.60},
-    {year:2020,price:57000,rent:78.4,sale_ratio:727,return:1.65},
-    {year:2021,price:56000,rent:79.3,sale_ratio:706,return:1.70},
-    {year:2022,price:57000,rent:80.8,sale_ratio:705,return:1.70},
-    {year:2023,price:54000,rent:74.2,sale_ratio:728,return:1.65},
-    {year:2024,price:50000,rent:62.5,sale_ratio:800,return:1.50},
-    {year:2025,price:46000,rent:58.3,sale_ratio:789,return:1.52}
-  ]},
-  "上海": {color:"var(--sh)", hex:"#3b82f6", rows:[
-    {year:2019,price:52000,rent:65.0,sale_ratio:800,return:1.50},
-    {year:2020,price:53000,rent:68.5,sale_ratio:774,return:1.55},
-    {year:2021,price:54000,rent:72.0,sale_ratio:750,return:1.60},
-    {year:2022,price:60000,rent:80.0,sale_ratio:750,return:1.60},
-    {year:2023,price:59000,rent:83.6,sale_ratio:706,return:1.70},
-    {year:2024,price:54000,rent:78.8,sale_ratio:685,return:1.75},
-    {year:2025,price:49000,rent:70.6,sale_ratio:694,return:1.73}
-  ]},
-  "广州": {color:"var(--gz)", hex:"#22c55e", rows:[
-    {year:2019,price:33000,rent:49.5,sale_ratio:667,return:1.80},
-    {year:2020,price:33000,rent:50.9,sale_ratio:648,return:1.85},
-    {year:2021,price:36000,rent:54.0,sale_ratio:667,return:1.80},
-    {year:2022,price:37000,rent:57.0,sale_ratio:649,return:1.85},
-    {year:2023,price:35000,rent:52.5,sale_ratio:667,return:1.80},
-    {year:2024,price:31000,rent:43.4,sale_ratio:714,return:1.68},
-    {year:2025,price:28000,rent:39.2,sale_ratio:714,return:1.68}
-  ]},
-  "深圳": {color:"var(--sz)", hex:"#f97316", rows:[
-    {year:2019,price:55000,rent:59.6,sale_ratio:923,return:1.30},
-    {year:2020,price:57000,rent:64.1,sale_ratio:889,return:1.35},
-    {year:2021,price:57000,rent:66.5,sale_ratio:857,return:1.40},
-    {year:2022,price:57700,rent:69.7,sale_ratio:828,return:1.45},
-    {year:2023,price:63000,rent:78.8,sale_ratio:799,return:1.50},
-    {year:2024,price:58000,rent:79.3,sale_ratio:731,return:1.64},
-    {year:2025,price:52000,rent:65.9,sale_ratio:789,return:1.52}
-  ]}
-};
-const YEARS = DATA["北京"].rows.map(r=>r.year);
-const CITY_NAMES = Object.keys(DATA);
-const state = { year: YEARS[YEARS.length-1], metric:"return", dropMetric:"r25" };
+      // ====== 数据（二手住宅综合口径）======
+      // price=房价(元/㎡) rent=月租金(元/㎡·月) sale_ratio=租售比(月) return=回报率(%)
+      const DATA = {
+        "北京": {
+          color: "var(--bj)", hex: "#e05656", rows: [
+            {year: 2019, price: 58000, rent: 77.3, sale_ratio: 750, return: 1.60},
+            {year: 2020, price: 57000, rent: 78.4, sale_ratio: 727, return: 1.65},
+            {year: 2021, price: 56000, rent: 79.3, sale_ratio: 706, return: 1.70},
+            {year: 2022, price: 57000, rent: 80.8, sale_ratio: 705, return: 1.70},
+            {year: 2023, price: 54000, rent: 74.2, sale_ratio: 728, return: 1.65},
+            {year: 2024, price: 50000, rent: 62.5, sale_ratio: 800, return: 1.50},
+            {year: 2025, price: 46000, rent: 58.3, sale_ratio: 789, return: 1.52}
+          ]
+        },
+        "上海": {
+          color: "var(--sh)", hex: "#3b82f6", rows: [
+            {year: 2019, price: 52000, rent: 65.0, sale_ratio: 800, return: 1.50},
+            {year: 2020, price: 53000, rent: 68.5, sale_ratio: 774, return: 1.55},
+            {year: 2021, price: 54000, rent: 72.0, sale_ratio: 750, return: 1.60},
+            {year: 2022, price: 60000, rent: 80.0, sale_ratio: 750, return: 1.60},
+            {year: 2023, price: 59000, rent: 83.6, sale_ratio: 706, return: 1.70},
+            {year: 2024, price: 54000, rent: 78.8, sale_ratio: 685, return: 1.75},
+            {year: 2025, price: 49000, rent: 70.6, sale_ratio: 694, return: 1.73}
+          ]
+        },
+        "广州": {
+          color: "var(--gz)", hex: "#22c55e", rows: [
+            {year: 2019, price: 33000, rent: 49.5, sale_ratio: 667, return: 1.80},
+            {year: 2020, price: 33000, rent: 50.9, sale_ratio: 648, return: 1.85},
+            {year: 2021, price: 36000, rent: 54.0, sale_ratio: 667, return: 1.80},
+            {year: 2022, price: 37000, rent: 57.0, sale_ratio: 649, return: 1.85},
+            {year: 2023, price: 35000, rent: 52.5, sale_ratio: 667, return: 1.80},
+            {year: 2024, price: 31000, rent: 43.4, sale_ratio: 714, return: 1.68},
+            {year: 2025, price: 28000, rent: 39.2, sale_ratio: 714, return: 1.68}
+          ]
+        },
+        "深圳": {
+          color: "var(--sz)", hex: "#f97316", rows: [
+            {year: 2019, price: 55000, rent: 59.6, sale_ratio: 923, return: 1.30},
+            {year: 2020, price: 57000, rent: 64.1, sale_ratio: 889, return: 1.35},
+            {year: 2021, price: 57000, rent: 66.5, sale_ratio: 857, return: 1.40},
+            {year: 2022, price: 57700, rent: 69.7, sale_ratio: 828, return: 1.45},
+            {year: 2023, price: 63000, rent: 78.8, sale_ratio: 799, return: 1.50},
+            {year: 2024, price: 58000, rent: 79.3, sale_ratio: 731, return: 1.64},
+            {year: 2025, price: 52000, rent: 65.9, sale_ratio: 789, return: 1.52}
+          ]
+        }
+      };
+      const YEARS = DATA["北京"].rows.map(r => r.year);
+      const CITY_NAMES = Object.keys(DATA);
+      const state = {year: YEARS[YEARS.length - 1], metric: "return", dropMetric: "r25"};
 
-// 达标房价测算：租金 R 不变，求落入合理区间所需房价 P* 与跌幅
-// 档位：r25 回报率2.5%(门槛) / r30 回报率3.0%(上沿) / s300 租售比300月(门槛) / s200 租售比200月(下沿)
-const TARGETS = {
-  r25:   {label:"回报率 2.5%（门槛）", desc:"回报率回到合理区间下沿"},
-  r30:   {label:"回报率 3.0%（上沿）", desc:"回报率达到合理区间上沿"},
-  s300:  {label:"租售比 300 月（门槛）", desc:"租售比回到合理区间上沿"},
-  s200:  {label:"租售比 200 月（下沿）", desc:"租售比达到合理区间下沿"}
-};
-function targetPrice(key, R){
-  if(key==="r25") return R*12/0.025;
-  if(key==="r30") return R*12/0.03;
-  if(key==="s300") return R*300;
-  return R*200;
-}
-function targetCalc(P, R){
-  const out={};
-  Object.keys(TARGETS).forEach(k=>{
-    const Pstar=targetPrice(k,R);
-    out[k]={price:Math.round(Pstar), drop:Math.max(0,(P-Pstar)/P*100)};
-  });
-  return out;
-}
+      // 达标房价测算：租金 R 不变，求落入合理区间所需房价 P* 与跌幅
+      // 档位：r25 回报率2.5%(门槛) / r30 回报率3.0%(上沿) / s300 租售比300月(门槛) / s200 租售比200月(下沿)
+      const TARGETS = {
+        r25: {label: "回报率 2.5%（门槛）", desc: "回报率回到合理区间下沿"},
+        r30: {label: "回报率 3.0%（上沿）", desc: "回报率达到合理区间上沿"},
+        s300: {label: "租售比 300 月（门槛）", desc: "租售比回到合理区间上沿"},
+        s200: {label: "租售比 200 月（下沿）", desc: "租售比达到合理区间下沿"}
+      };
+      function targetPrice(key, R) {
+        if (key === "r25") return R * 12 / 0.025;
+        if (key === "r30") return R * 12 / 0.03;
+        if (key === "s300") return R * 300;
+        return R * 200;
+      }
+      function targetCalc(P, R) {
+        const out = {};
+        Object.keys(TARGETS).forEach(k => {
+          const Pstar = targetPrice(k, R);
+          out[k] = {price: Math.round(Pstar), drop: Math.max(0, (P - Pstar) / P * 100)};
+        });
+        return out;
+      }
 
-// ====== 判定 ======
-function ratioJudge(v){ // 租售比
-  if(v>=200 && v<=300) return {cls:"ok", txt:"合理"};
-  if(v>300) return {cls:"bad", txt:"偏高"};
-  return {cls:"warn", txt:"偏低"};
-}
-function returnJudge(v){ // 回报率
-  if(v>=2.5 && v<=3.0) return {cls:"ok", txt:"合理"};
-  if(v<2.5) return {cls:"bad", txt:"偏低"};
-  return {cls:"warn", txt:"偏高"};
-}
+      // ====== 判定 ======
+      function ratioJudge(v) { // 租售比
+        if (v >= 200 && v <= 300) return {cls: "ok", txt: "合理"};
+        if (v > 300) return {cls: "bad", txt: "偏高"};
+        return {cls: "warn", txt: "偏低"};
+      }
+      function returnJudge(v) { // 回报率
+        if (v >= 2.5 && v <= 3.0) return {cls: "ok", txt: "合理"};
+        if (v < 2.5) return {cls: "bad", txt: "偏低"};
+        return {cls: "warn", txt: "偏高"};
+      }
 
-// ====== 时间线节点 ======
-const nodesEl = document.getElementById("h-nodes");
-YEARS.forEach((y,i)=>{
-  const b=document.createElement("button");
-  b.className="node"; b.dataset.i=i;
-  b.innerHTML=`<span class="dot">${String(y).slice(2)}</span><span class="lbl">${y}</span>`;
-  b.onclick=()=>setYear(i);
-  nodesEl.appendChild(b);
-});
-function setYear(i){
-  state.year=YEARS[i];
-  render();
-}
-document.getElementById("h-prevBtn").onclick=()=>{let i=YEARS.indexOf(state.year); if(i>0)setYear(i-1)};
-document.getElementById("h-nextBtn").onclick=()=>{let i=YEARS.indexOf(state.year); if(i<YEARS.length-1)setYear(i+1)};
-document.getElementById("h-slider").oninput=e=>setYear(+e.target.value);
+      // ====== 时间线节点 ======
+      const nodesEl = document.getElementById("h-nodes");
+      YEARS.forEach((y, i) => {
+        const b = document.createElement("button");
+        b.className = "node"; b.dataset.i = i;
+        b.innerHTML = `<span class="dot">${String(y).slice(2)}</span><span class="lbl">${y}</span>`;
+        b.onclick = () => setYear(i);
+        nodesEl.appendChild(b);
+      });
+      function setYear(i) {
+        state.year = YEARS[i];
+        render();
+      }
+      document.getElementById("h-prevBtn").onclick = () => {let i = YEARS.indexOf(state.year); if (i > 0) setYear(i - 1)};
+      document.getElementById("h-nextBtn").onclick = () => {let i = YEARS.indexOf(state.year); if (i < YEARS.length - 1) setYear(i + 1)};
+      document.getElementById("h-slider").oninput = e => setYear(+e.target.value);
 
-// ====== 卡片渲染 ======
-function cardMaxPrice(){ return Math.max(...CITY_NAMES.map(c=>DATA[c].rows.find(r=>r.year===state.year).price)); }
-function renderCards(){
-  const wrap=document.getElementById("h-cards");
-  wrap.innerHTML="";
-  const maxP=cardMaxPrice();
-  CITY_NAMES.forEach(c=>{
-    const d=DATA[c], r=d.rows.find(x=>x.year===state.year);
-    const rj=ratioJudge(r.sale_ratio), rt=returnJudge(r.return);
-    const pct=Math.round(r.price/maxP*100);
-    const t=targetCalc(r.price, r.rent);
-    const tgtRows=Object.keys(TARGETS).map(k=>`
+      // ====== 卡片渲染 ======
+      function cardMaxPrice() {return Math.max(...CITY_NAMES.map(c => DATA[c].rows.find(r => r.year === state.year).price));}
+      function renderCards() {
+        const wrap = document.getElementById("h-cards");
+        wrap.innerHTML = "";
+        const maxP = cardMaxPrice();
+        CITY_NAMES.forEach(c => {
+          const d = DATA[c], r = d.rows.find(x => x.year === state.year);
+          const rj = ratioJudge(r.sale_ratio), rt = returnJudge(r.return);
+          const pct = Math.round(r.price / maxP * 100);
+          const t = targetCalc(r.price, r.rent);
+          const tgtRows = Object.keys(TARGETS).map(k => `
       <div class="tgt-row">
         <span class="lab">${TARGETS[k].label}</span>
         <span class="num">≤${t[k].price.toLocaleString()} <span class="drop">跌 ${t[k].drop.toFixed(1)}%</span></span>
       </div>`).join("");
-    const el=document.createElement("div");
-    el.className="ccard"; el.style.setProperty("--cc",d.hex);
-    el.innerHTML=`
+          const el = document.createElement("div");
+          el.className = "ccard"; el.style.setProperty("--cc", d.hex);
+          el.innerHTML = `
       <div class="cc-head">
         <div class="cc-name"><span class="cc-dot"></span>${c}</div>
       </div>
@@ -1287,600 +2664,605 @@ function renderCards(){
         ${tgtRows}
       </div>
     `;
-    wrap.appendChild(el);
-  });
-}
+          wrap.appendChild(el);
+        });
+      }
 
-// ====== 趋势图 ======
-const svg=document.getElementById("h-chart");
-function metricMeta(){
-  if(state.metric==="return"){
-    return {title:"租金回报率走势（%）", unit:"%", okMin:2.5, okMax:3.0,
-      val:r=>r.return, min:1.0, max:3.2, step:0.5};
-  }
-  return {title:"租售比走势（月）", unit:"个月", okMin:200, okMax:300,
-    val:r=>r.sale_ratio, min:0, max:1000, step:200};
-}
-function renderChart(){
-  const m=metricMeta();
-  document.getElementById("h-chartTitle").textContent=m.title;
-  const W=1000,H=380, padL=70,padR=30,padT=30,padB=50;
-  const iw=W-padL-padR, ih=H-padT-padB;
-  const x=i=>padL+iw*i/(YEARS.length-1);
-  const y=v=>padT+ih-(v-m.min)/(m.max-m.min)*ih;
+      // ====== 趋势图 ======
+      const svg = document.getElementById("h-chart");
+      function metricMeta() {
+        if (state.metric === "return") {
+          return {
+            title: "租金回报率走势（%）", unit: "%", okMin: 2.5, okMax: 3.0,
+            val: r => r.return, min: 1.0, max: 3.2, step: 0.5
+          };
+        }
+        return {
+          title: "租售比走势（月）", unit: "个月", okMin: 200, okMax: 300,
+          val: r => r.sale_ratio, min: 0, max: 1000, step: 200
+        };
+      }
+      function renderChart() {
+        const m = metricMeta();
+        document.getElementById("h-chartTitle").textContent = m.title;
+        const W = 1000, H = 380, padL = 70, padR = 30, padT = 30, padB = 50;
+        const iw = W - padL - padR, ih = H - padT - padB;
+        const x = i => padL + iw * i / (YEARS.length - 1);
+        const y = v => padT + ih - (v - m.min) / (m.max - m.min) * ih;
 
-  let g="";
-  // 合理区间带
-  const yOkTop=y(m.okMax), yOkBot=y(m.okMin);
-  g+=`<rect x="${padL}" y="${yOkTop}" width="${iw}" height="${yOkBot-yOkTop}" fill="rgba(34,197,94,.10)"/>`;
-  g+=`<line x1="${padL}" y1="${yOkTop}" x2="${W-padR}" y2="${yOkTop}" stroke="#22c55e" stroke-dasharray="5 5" stroke-width="1" opacity=".5"/>`;
-  g+=`<line x1="${padL}" y1="${yOkBot}" x2="${W-padR}" y2="${yOkBot}" stroke="#22c55e" stroke-dasharray="5 5" stroke-width="1" opacity=".5"/>`;
-  // 网格与Y轴刻度
-  for(let v=m.min; v<=m.max+1e-9; v+=m.step){
-    g+=`<line x1="${padL}" y1="${y(v)}" x2="${W-padR}" y2="${y(v)}" stroke="#334155" stroke-width="1"/>`;
-    g+=`<text x="${padL-10}" y="${y(v)+4}" text-anchor="end" fill="#94a3b8" font-size="12">${Math.round(v*100)/100}</text>`;
-  }
-  // X轴年份
-  YEARS.forEach((yy,i)=>{
-    g+=`<text x="${x(i)}" y="${H-18}" text-anchor="middle" fill="#94a3b8" font-size="12">${yy}</text>`;
-  });
-  // 当前年份竖线
-  const ci=YEARS.indexOf(state.year);
-  g+=`<line x1="${x(ci)}" y1="${padT}" x2="${x(ci)}" y2="${padT+ih}" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+        let g = "";
+        // 合理区间带
+        const yOkTop = y(m.okMax), yOkBot = y(m.okMin);
+        g += `<rect x="${padL}" y="${yOkTop}" width="${iw}" height="${yOkBot - yOkTop}" fill="rgba(34,197,94,.10)"/>`;
+        g += `<line x1="${padL}" y1="${yOkTop}" x2="${W - padR}" y2="${yOkTop}" stroke="#22c55e" stroke-dasharray="5 5" stroke-width="1" opacity=".5"/>`;
+        g += `<line x1="${padL}" y1="${yOkBot}" x2="${W - padR}" y2="${yOkBot}" stroke="#22c55e" stroke-dasharray="5 5" stroke-width="1" opacity=".5"/>`;
+        // 网格与Y轴刻度
+        for (let v = m.min; v <= m.max + 1e-9; v += m.step) {
+          g += `<line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="#334155" stroke-width="1"/>`;
+          g += `<text x="${padL - 10}" y="${y(v) + 4}" text-anchor="end" fill="#94a3b8" font-size="12">${Math.round(v * 100) / 100}</text>`;
+        }
+        // X轴年份
+        YEARS.forEach((yy, i) => {
+          g += `<text x="${x(i)}" y="${H - 18}" text-anchor="middle" fill="#94a3b8" font-size="12">${yy}</text>`;
+        });
+        // 当前年份竖线
+        const ci = YEARS.indexOf(state.year);
+        g += `<line x1="${x(ci)}" y1="${padT}" x2="${x(ci)}" y2="${padT + ih}" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 4"/>`;
 
-  // 折线
-  CITY_NAMES.forEach(c=>{
-    const d=DATA[c];
-    const pts=d.rows.map((r,i)=>`${x(i)},${y(m.val(r))}`).join(" ");
-    g+=`<polyline points="${pts}" fill="none" stroke="${d.hex}" stroke-width="2.5" stroke-linejoin="round"/>`;
-    d.rows.forEach((r,i)=>{
-      const active=i===ci;
-      g+=`<circle cx="${x(i)}" cy="${y(m.val(r))}" r="${active?6:4}" fill="${d.hex}" stroke="#0f172a" stroke-width="2"/>`;
-    });
-  });
-  svg.innerHTML=g;
+        // 折线
+        CITY_NAMES.forEach(c => {
+          const d = DATA[c];
+          const pts = d.rows.map((r, i) => `${x(i)},${y(m.val(r))}`).join(" ");
+          g += `<polyline points="${pts}" fill="none" stroke="${d.hex}" stroke-width="2.5" stroke-linejoin="round"/>`;
+          d.rows.forEach((r, i) => {
+            const active = i === ci;
+            g += `<circle cx="${x(i)}" cy="${y(m.val(r))}" r="${active ? 6 : 4}" fill="${d.hex}" stroke="#0f172a" stroke-width="2"/>`;
+          });
+        });
+        svg.innerHTML = g;
 
-  // 图例
-  const lg=document.getElementById("h-legend");
-  lg.innerHTML=`<span><i style="background:#22c55e"></i>合理区间 ${m.okMin}–${m.okMax} ${m.unit}</span>`+
-    CITY_NAMES.map(c=>`<span><i style="background:${DATA[c].hex}"></i>${c}</span>`).join("");
-}
+        // 图例
+        const lg = document.getElementById("h-legend");
+        lg.innerHTML = `<span><i style="background:#22c55e"></i>合理区间 ${m.okMin}–${m.okMax} ${m.unit}</span>` +
+          CITY_NAMES.map(c => `<span><i style="background:${DATA[c].hex}"></i>${c}</span>`).join("");
+      }
 
-// ====== 达标跌幅条形图 ======
-function renderDropChart(){
-  const k=state.dropMetric;
-  const rows=CITY_NAMES.map(c=>{
-    const r=DATA[c].rows.find(x=>x.year===state.year);
-    const t=targetCalc(r.price,r.rent)[k];
-    return {c, hex:DATA[c].hex, price:r.price, ...t};
-  });
-  const maxDrop=Math.max(...rows.map(d=>d.drop),1);
-  const wrap=document.getElementById("h-dropBars");
-  wrap.innerHTML=rows.map(d=>`
+      // ====== 达标跌幅条形图 ======
+      function renderDropChart() {
+        const k = state.dropMetric;
+        const rows = CITY_NAMES.map(c => {
+          const r = DATA[c].rows.find(x => x.year === state.year);
+          const t = targetCalc(r.price, r.rent)[k];
+          return {c, hex: DATA[c].hex, price: r.price, ...t};
+        });
+        const maxDrop = Math.max(...rows.map(d => d.drop), 1);
+        const wrap = document.getElementById("h-dropBars");
+        wrap.innerHTML = rows.map(d => `
     <div class="dbar">
       <span class="nm" style="color:${d.hex}">${d.c}</span>
-      <div class="track2"><i style="width:${(d.drop/maxDrop*100).toFixed(1)}%;background:${d.hex}"></i></div>
+      <div class="track2"><i style="width:${(d.drop / maxDrop * 100).toFixed(1)}%;background:${d.hex}"></i></div>
       <span class="val">跌 <b>${d.drop.toFixed(1)}%</b> ｜ ≤${d.price.toLocaleString()} 元/㎡</span>
     </div>`).join("");
-  document.getElementById("h-dropTitle").textContent=`降至${TARGETS[k].label}所需房价跌幅（租金不变）`;
-  document.getElementById("h-dropNote").innerHTML=
-    `<b>测算前提：</b>月租金维持当前水平不变，仅通过房价下跌使指标进入合理区间；目标房价 = 对应门槛测算值。${TARGETS[k].desc}。跌幅 =（现房价 − 目标房价）÷ 现房价。`;
-}
-document.querySelectorAll("#h-dropSeg button").forEach(btn=>{
-  btn.onclick=()=>{
-    state.dropMetric=btn.dataset.k;
-    document.querySelectorAll("#h-dropSeg button").forEach(b=>b.classList.toggle("active",b===btn));
-    renderDropChart();
-  };
-});
+        document.getElementById("h-dropTitle").textContent = `降至${TARGETS[k].label}所需房价跌幅（租金不变）`;
+        document.getElementById("h-dropNote").innerHTML =
+          `<b>测算前提：</b>月租金维持当前水平不变，仅通过房价下跌使指标进入合理区间；目标房价 = 对应门槛测算值。${TARGETS[k].desc}。跌幅 =（现房价 − 目标房价）÷ 现房价。`;
+      }
+      document.querySelectorAll("#h-dropSeg button").forEach(btn => {
+        btn.onclick = () => {
+          state.dropMetric = btn.dataset.k;
+          document.querySelectorAll("#h-dropSeg button").forEach(b => b.classList.toggle("active", b === btn));
+          renderDropChart();
+        };
+      });
 
-// ====== 分析结论（随年份更新）======
-function renderAnalysis(){
-  const items=[];
-  const cur=CITY_NAMES.map(c=>{const r=DATA[c].rows.find(x=>x.year===state.year);return {c,r};});
-  const bestRet=[...cur].sort((a,b)=>b.r.return-a.r.return)[0];
-  const worstRet=[...cur].sort((a,b)=>a.r.return-b.r.return)[0];
-  const bestRatio=[...cur].sort((a,b)=>a.r.sale_ratio-b.r.sale_ratio)[0];
-  const worstRatio=[...cur].sort((a,b)=>b.r.sale_ratio-a.r.sale_ratio)[0];
-  const drops25=cur.map(x=>targetCalc(x.r.price,x.r.rent).r25.drop);
-  const drops300=cur.map(x=>targetCalc(x.r.price,x.r.rent).s300.drop);
-  const fmt=a=>`${Math.min(...a).toFixed(1)}%–${Math.max(...a).toFixed(1)}%`;
-  items.push(`<b>整体水平：</b>${state.year}年四大一线城市租售比均在 <b>648–923 个月</b> 区间，远高于 200–300 个月的合理上限；租金回报率普遍落在 <b>1.3%–1.85%</b>，低于 2.5%–3.0% 合理区间，显示一线房价相对租金偏高、单纯出租收益偏低。`);
-  items.push(`<b>回报率相对最高：</b>${bestRet.c}（${bestRet.r.return.toFixed(2)}%）；<b>最低：</b>${worstRet.c}（${worstRet.r.return.toFixed(2)}%）。租售比压力相对最小为 ${bestRatio.c}（${bestRatio.r.sale_ratio} 个月），压力最大为 ${worstRatio.c}（${worstRatio.r.sale_ratio} 个月）。`);
-  items.push(`<b>趋势：</b>2021–2023 年部分城市房价上行、回报率承压；2024 年起房价以价换量、租金跌幅相对缓和，回报率被动小幅修复，但仍未回到合理区间，深圳、北京回报率长期在四城中偏低。`);
-  items.push(`<b>达标跌幅测算（租金不变）：</b>若仅靠房价下跌，使回报率回到 2.5% 门槛，四城房价大致需跌 <b>${fmt(drops25)}</b>；使租售比回到 300 个月门槛，大致需跌 <b>${fmt(drops300)}</b>。两档差距较大，正源于题设回报率与租售比合理区间在严格换算下并不闭合（见上方口径提示）。`);
-  items.push(`<b>解读：</b>一线房产价值更多来自人口、产业与资产保值预期，而非租金现金流；若以出租回本为目的，当前一线住宅的租金回报吸引力有限，回报主要依赖价格预期与长期持有。`);
-  document.getElementById("h-analysisList").innerHTML=items.map(t=>`<li>${t}</li>`).join("");
-}
+      // ====== 分析结论（随年份更新）======
+      function renderAnalysis() {
+        const items = [];
+        const cur = CITY_NAMES.map(c => {const r = DATA[c].rows.find(x => x.year === state.year); return {c, r};});
+        const bestRet = [...cur].sort((a, b) => b.r.return - a.r.return)[0];
+        const worstRet = [...cur].sort((a, b) => a.r.return - b.r.return)[0];
+        const bestRatio = [...cur].sort((a, b) => a.r.sale_ratio - b.r.sale_ratio)[0];
+        const worstRatio = [...cur].sort((a, b) => b.r.sale_ratio - a.r.sale_ratio)[0];
+        const drops25 = cur.map(x => targetCalc(x.r.price, x.r.rent).r25.drop);
+        const drops300 = cur.map(x => targetCalc(x.r.price, x.r.rent).s300.drop);
+        const fmt = a => `${Math.min(...a).toFixed(1)}%–${Math.max(...a).toFixed(1)}%`;
+        items.push(`<b>整体水平：</b>${state.year}年四大一线城市租售比均在 <b>648–923 个月</b> 区间，远高于 200–300 个月的合理上限；租金回报率普遍落在 <b>1.3%–1.85%</b>，低于 2.5%–3.0% 合理区间，显示一线房价相对租金偏高、单纯出租收益偏低。`);
+        items.push(`<b>回报率相对最高：</b>${bestRet.c}（${bestRet.r.return.toFixed(2)}%）；<b>最低：</b>${worstRet.c}（${worstRet.r.return.toFixed(2)}%）。租售比压力相对最小为 ${bestRatio.c}（${bestRatio.r.sale_ratio} 个月），压力最大为 ${worstRatio.c}（${worstRatio.r.sale_ratio} 个月）。`);
+        items.push(`<b>趋势：</b>2021–2023 年部分城市房价上行、回报率承压；2024 年起房价以价换量、租金跌幅相对缓和，回报率被动小幅修复，但仍未回到合理区间，深圳、北京回报率长期在四城中偏低。`);
+        items.push(`<b>达标跌幅测算（租金不变）：</b>若仅靠房价下跌，使回报率回到 2.5% 门槛，四城房价大致需跌 <b>${fmt(drops25)}</b>；使租售比回到 300 个月门槛，大致需跌 <b>${fmt(drops300)}</b>。两档差距较大，正源于题设回报率与租售比合理区间在严格换算下并不闭合（见上方口径提示）。`);
+        items.push(`<b>解读：</b>一线房产价值更多来自人口、产业与资产保值预期，而非租金现金流；若以出租回本为目的，当前一线住宅的租金回报吸引力有限，回报主要依赖价格预期与长期持有。`);
+        document.getElementById("h-analysisList").innerHTML = items.map(t => `<li>${t}</li>`).join("");
+      }
 
-// ====== 分段切换 ======
-document.getElementById("h-segRet").onclick=()=>{state.metric="return";syncSeg();renderChart();};
-document.getElementById("h-segRatio").onclick=()=>{state.metric="ratio";syncSeg();renderChart();};
-function syncSeg(){
-  document.getElementById("h-segRet").classList.toggle("active",state.metric==="return");
-  document.getElementById("h-segRatio").classList.toggle("active",state.metric==="ratio");
-}
+      // ====== 分段切换 ======
+      document.getElementById("h-segRet").onclick = () => {state.metric = "return"; syncSeg(); renderChart();};
+      document.getElementById("h-segRatio").onclick = () => {state.metric = "ratio"; syncSeg(); renderChart();};
+      function syncSeg() {
+        document.getElementById("h-segRet").classList.toggle("active", state.metric === "return");
+        document.getElementById("h-segRatio").classList.toggle("active", state.metric === "ratio");
+      }
 
-// ====== 主渲染 ======
-function render(){
-  const i=YEARS.indexOf(state.year);
-  document.getElementById("h-tlYear").innerHTML=`${state.year}<small>当前所选年份</small>`;
-  document.getElementById("h-slider").value=i;
-  document.getElementById("h-fill").style.width=(i/(YEARS.length-1)*100)+"%";
-  [...nodesEl.children].forEach((n,idx)=>n.classList.toggle("active",idx===i));
-  document.getElementById("h-prevBtn").disabled=i===0;
-  document.getElementById("h-nextBtn").disabled=i===YEARS.length-1;
-  renderCards(); renderChart(); renderDropChart(); renderAnalysis();
-}
-render();
+      // ====== 主渲染 ======
+      function render() {
+        const i = YEARS.indexOf(state.year);
+        document.getElementById("h-tlYear").innerHTML = `${state.year}<small>当前所选年份</small>`;
+        document.getElementById("h-slider").value = i;
+        document.getElementById("h-fill").style.width = (i / (YEARS.length - 1) * 100) + "%";
+        [...nodesEl.children].forEach((n, idx) => n.classList.toggle("active", idx === i));
+        document.getElementById("h-prevBtn").disabled = i === 0;
+        document.getElementById("h-nextBtn").disabled = i === YEARS.length - 1;
+        renderCards(); renderChart(); renderDropChart(); renderAnalysis();
+      }
+      render();
 
-})();
-// ===== rate =====
-(function(){
+    })();
+    // ===== rate =====
+    (function () {
 
-const sectors = ['债市','股市','房地产','出口','消费'];
-// 评分：-2 利空强, -1 利空, 0 中性, +1 利好, +2 利好强
-const data = {
-  '加息':   [-2, -1, -2, -1, -1],
-  '降息':   [ 2,  1,  2,  1,  1],
-  '维持不变':[ 0,  0,  0,  0,  0]
-};
-const colors = {'加息':'#ef4444','降息':'#22c55e','维持不变':'#94a3b8'};
+      const sectors = ['债市', '股市', '房地产', '出口', '消费'];
+      // 评分：-2 利空强, -1 利空, 0 中性, +1 利好, +2 利好强
+      const data = {
+        '加息': [-2, -1, -2, -1, -1],
+        '降息': [2, 1, 2, 1, 1],
+        '维持不变': [0, 0, 0, 0, 0]
+      };
+      const colors = {'加息': '#ef4444', '降息': '#22c55e', '维持不变': '#94a3b8'};
 
-// 图一：雷达图
-const radar = echarts.init(document.getElementById('r-radar'));
-radar.setOption({
-  backgroundColor:'transparent',
-  tooltip:{},
-  legend:{bottom:0,textStyle:{color:'#e2e8f0'}},
-  radar:{
-    indicator: sectors.map(s=>({name:s,max:2,min:-2})),
-    axisName:{color:'#e2e8f0',fontSize:12},
-    splitLine:{line:{color:'#334155'}},
-    splitArea:{areaStyle:{color:['rgba(51,65,85,.15)','rgba(51,65,85,.05)']}},
-    axisLine:{line:{color:'#334155'}}
-  },
-  series:[{
-    type:'radar',
-    data: Object.keys(data).map(k=>({
-      name:k, value:data[k],
-      lineStyle:{color:colors[k],width:2},
-      itemStyle:{color:colors[k]},
-      areaStyle:{color:colors[k],opacity:.12}
-    }))
-  }]
-});
+      // 图一：雷达图
+      const radar = echarts.init(document.getElementById('r-radar'));
+      radar.setOption({
+        backgroundColor: 'transparent',
+        tooltip: {},
+        legend: {bottom: 0, textStyle: {color: '#e2e8f0'}},
+        radar: {
+          indicator: sectors.map(s => ({name: s, max: 2, min: -2})),
+          axisName: {color: '#e2e8f0', fontSize: 12},
+          splitLine: {line: {color: '#334155'}},
+          splitArea: {areaStyle: {color: ['rgba(51,65,85,.15)', 'rgba(51,65,85,.05)']}},
+          axisLine: {line: {color: '#334155'}}
+        },
+        series: [{
+          type: 'radar',
+          data: Object.keys(data).map(k => ({
+            name: k, value: data[k],
+            lineStyle: {color: colors[k], width: 2},
+            itemStyle: {color: colors[k]},
+            areaStyle: {color: colors[k], opacity: .12}
+          }))
+        }]
+      });
 
-// 图二：分组柱状图
-const bar = echarts.init(document.getElementById('r-bar'));
-bar.setOption({
-  backgroundColor:'transparent',
-  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
-  legend:{bottom:0,textStyle:{color:'#e2e8f0'}},
-  grid:{left:40,right:16,top:20,bottom:48},
-  xAxis:{type:'category',data:sectors,axisLabel:{color:'#e2e8f0'},axisLine:{line:{color:'#334155'}}},
-  yAxis:{type:'value',min:-2,max:2,interval:1,axisLabel:{color:'#94a3b8'},splitLine:{line:{color:'#334155'}}},
-  series: Object.keys(data).map(k=>({
-    name:k,type:'bar',data:data[k],
-    itemStyle:{color:colors[k],borderRadius:[4,4,0,0]},
-    barGap:'20%'
-  }))
-});
+      // 图二：分组柱状图
+      const bar = echarts.init(document.getElementById('r-bar'));
+      bar.setOption({
+        backgroundColor: 'transparent',
+        tooltip: {trigger: 'axis', axisPointer: {type: 'shadow'}},
+        legend: {bottom: 0, textStyle: {color: '#e2e8f0'}},
+        grid: {left: 40, right: 16, top: 20, bottom: 48},
+        xAxis: {type: 'category', data: sectors, axisLabel: {color: '#e2e8f0'}, axisLine: {line: {color: '#334155'}}},
+        yAxis: {type: 'value', min: -2, max: 2, interval: 1, axisLabel: {color: '#94a3b8'}, splitLine: {line: {color: '#334155'}}},
+        series: Object.keys(data).map(k => ({
+          name: k, type: 'bar', data: data[k],
+          itemStyle: {color: colors[k], borderRadius: [4, 4, 0, 0]},
+          barGap: '20%'
+        }))
+      });
 
-// 图三：热力图
-const heat = echarts.init(document.getElementById('r-heat'));
-const scenarios = Object.keys(data);
-const heatData = [];
-scenarios.forEach((s,i)=>{
-  data[s].forEach((v,j)=>{
-    heatData.push([j,i,v]);
-  });
-});
-const labelMap = v => v>0?('+'+v):String(v);
-heat.setOption({
-  backgroundColor:'transparent',
-  tooltip:{formatter:p=>`${scenarios[p.data[1]]} · ${sectors[p.data[0]]}：${labelMap(p.data[2])}`},
-  grid:{left:90,right:30,top:20,bottom:40},
-  xAxis:{type:'category',data:sectors,axisLabel:{color:'#e2e8f0'},splitArea:{show:true}},
-  yAxis:{type:'category',data:scenarios,axisLabel:{color:'#e2e8f0'},splitArea:{show:true}},
-  visualMap:{
-    min:-2,max:2,calculable:true,orient:'horizontal',left:'center',bottom:0,
-    textStyle:{color:'#94a3b8'},
-    inRange:{color:['#ef4444','#7f1d1d','#475569','#166534','#22c55e']}
-  },
-  series:[{
-    type:'heatmap',data:heatData,
-    label:{show:true,color:'#fff',fontWeight:600,formatter:p=>labelMap(p.data[2])},
-    itemStyle:{borderColor:'#0f172a',borderWidth:2,borderRadius:6}
-  }]
-});
+      // 图三：热力图
+      const heat = echarts.init(document.getElementById('r-heat'));
+      const scenarios = Object.keys(data);
+      const heatData = [];
+      scenarios.forEach((s, i) => {
+        data[s].forEach((v, j) => {
+          heatData.push([j, i, v]);
+        });
+      });
+      const labelMap = v => v > 0 ? ('+' + v) : String(v);
+      heat.setOption({
+        backgroundColor: 'transparent',
+        tooltip: {formatter: p => `${scenarios[p.data[1]]} · ${sectors[p.data[0]]}：${labelMap(p.data[2])}`},
+        grid: {left: 90, right: 30, top: 20, bottom: 40},
+        xAxis: {type: 'category', data: sectors, axisLabel: {color: '#e2e8f0'}, splitArea: {show: true}},
+        yAxis: {type: 'category', data: scenarios, axisLabel: {color: '#e2e8f0'}, splitArea: {show: true}},
+        visualMap: {
+          min: -2, max: 2, calculable: true, orient: 'horizontal', left: 'center', bottom: 0,
+          textStyle: {color: '#94a3b8'},
+          inRange: {color: ['#ef4444', '#7f1d1d', '#475569', '#166534', '#22c55e']}
+        },
+        series: [{
+          type: 'heatmap', data: heatData,
+          label: {show: true, color: '#fff', fontWeight: 600, formatter: p => labelMap(p.data[2])},
+          itemStyle: {borderColor: '#0f172a', borderWidth: 2, borderRadius: 6}
+        }]
+      });
 
-window.addEventListener('resize',()=>{radar.resize();bar.resize();heat.resize();});
+      window.addEventListener('resize', () => {radar.resize(); bar.resize(); heat.resize();});
 
-})();
+    })();
 
-// ===== feedback（隐藏表单 + AWS 接口发信，免客户端）=====
-(function(){
-  // ===== 配置区：prod 阶段完整调用地址（含 /prod）=====
-  // 收件邮箱由 Lambda 写死，前端不传 to，也不带 x-api-key
-  var API_URL = "https://5pp7zusl34.execute-api.ap-southeast-2.amazonaws.com/prod/data-report-sendEmail";
+    // ===== feedback（隐藏表单 + AWS 接口发信，免客户端）=====
+    (function () {
+      // ===== 配置区：prod 阶段完整调用地址（含 /prod）=====
+      // 收件邮箱由 Lambda 写死，前端不传 to，也不带 x-api-key
+      var API_URL = "https://5pp7zusl34.execute-api.ap-southeast-2.amazonaws.com/prod/data-report-sendEmail";
 
-  var form = document.getElementById("mailForm");
-  var hSubject = document.getElementById("h-subject");
-  var hText = document.getElementById("h-text");
-  var hName = document.getElementById("h-name");
+      var form = document.getElementById("mailForm");
+      var hSubject = document.getElementById("h-subject");
+      var hText = document.getElementById("h-text");
+      var hName = document.getElementById("h-name");
 
-  var nameEl = document.getElementById("fb-name");
-  var phoneEl = document.getElementById("fb-phone");
-  var emailEl = document.getElementById("fb-email");
-  var wechatEl = document.getElementById("fb-wechat");
-  var textEl = document.getElementById("fb-text");
-  var labelEl = document.getElementById("fb-content-label");
-  var submitBtn = document.getElementById("fb-submit");
-  var errEl = document.getElementById("fb-err");
-  var tipEl = document.getElementById("fb-tip");
+      var nameEl = document.getElementById("fb-name");
+      var phoneEl = document.getElementById("fb-phone");
+      var emailEl = document.getElementById("fb-email");
+      var wechatEl = document.getElementById("fb-wechat");
+      var textEl = document.getElementById("fb-text");
+      var labelEl = document.getElementById("fb-content-label");
+      var submitBtn = document.getElementById("fb-submit");
+      var errEl = document.getElementById("fb-err");
+      var tipEl = document.getElementById("fb-tip");
 
-  function identity(){ return document.querySelector('input[name="fb-identity"]:checked').value; }
-  function category(){ return document.querySelector('input[name="fb-category"]:checked').value; }
+      function identity() {return document.querySelector('input[name="fb-identity"]:checked').value;}
+      function category() {return document.querySelector('input[name="fb-category"]:checked').value;}
 
-  function showErr(msg){
-    errEl.textContent = msg;
-    errEl.style.display = "block";
-    tipEl.style.display = "none";
-  }
-  function clearErr(){ errEl.style.display = "none"; }
-  function resetBtn(){ submitBtn.disabled = false; submitBtn.textContent = "提交"; }
-  // 切 Tab 时把反馈表单全部置空并恢复默认选项
-  function resetFeedback(){
-    nameEl.value = "";
-    textEl.value = "";
-    phoneEl.value = "";
-    emailEl.value = "";
-    wechatEl.value = "";
-    var ins = document.querySelector('input[name="fb-identity"][value="insider"]');
-    if(ins) ins.checked = true;
-    var sug = document.querySelector('input[name="fb-category"][value="suggest"]');
-    if(sug) sug.checked = true;
-    labelEl.textContent = CFG.suggest.label;
-    textEl.style.display = "block";
-    phoneEl.style.display = "none";
-    emailEl.style.display = "none";
-    wechatEl.style.display = "none";
-    textEl.placeholder = CFG.suggest.ph;
-    errEl.style.display = "none";
-    tipEl.style.display = "none";
-    tipEl.classList.remove("warn");
-    resetBtn();
-  }
-
-  // ===== 合规校验：违规字眼（脏话/辱骂）+ 不合法字符 =====
-  var BAD_WORDS = [
-    "傻逼","二逼","草泥马","脑残","王八蛋","混蛋","婊子","贱货","贱人","畜生",
-    "狗娘养","他妈的","他妈","妈的","去死","死全家","杀全家","滚蛋","操你","草你",
-    "fuck","shit","bitch","asshole","fucking","dumbass"
-  ];
-  // 控制字符 / 不可见非法字符（保留换行 \n、制表符 \t）
-  var ILLEGAL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
-  function findBadWord(v){
-    var lv = v.toLowerCase();
-    for(var i=0;i<BAD_WORDS.length;i++){
-      if(lv.indexOf(BAD_WORDS[i].toLowerCase()) >= 0) return BAD_WORDS[i];
-    }
-    return null;
-  }
-  // 返回校验提示文案，通过返回 null
-  function validateText(v){
-    if(ILLEGAL_RE.test(v)) return "包含不合法字符（控制字符/乱码），请删除后再提交";
-    var bad = findBadWord(v);
-    if(bad) return "内容包含违规字眼，请文明表达后再提交";
-    return null;
-  }
-  // 需求固定格式：三段必须齐全且每段冒号后有内容
-  function checkDemand(v){
-    var need = ["为什么这么想：", "用于何处：", "解决什么痛点："];
-    var lines = v.split("\n");
-    for(var i=0;i<need.length;i++){
-      var lab = need[i];
-      var line = lines.filter(function(l){ return l.indexOf(lab) === 0; })[0];
-      if(!line) return "请按固定格式填写，包含：为什么这么想、用于何处、解决什么痛点";
-      if(!line.slice(lab.length).trim()) return "请在「" + lab + "」后补充具体内容";
-    }
-    return null;
-  }
-  function goHome(){
-    setTimeout(function(){
-      tipEl.style.display = "none";
-      tipEl.classList.remove("warn");
-      resetBtn();
-      var first = document.querySelector('.tab-btn[data-tab="cycle"]');
-      if(first) first.click();
-    }, 3000);
-  }
-  // 身份切换：自己人填真实姓名，不认识填姓氏
-  document.querySelectorAll('input[name="fb-identity"]').forEach(function(rd){
-    rd.addEventListener("change", function(){
-      nameEl.placeholder = rd.value === "insider" ? "请输入真实姓名" : "请输入姓氏";
-    });
-  });
-
-  // 类型切换：建议/需求 → 多行文本；商务合作 → 手机号
-  var DEMAND_TPL = "为什么这么想：\n用于何处：\n解决什么痛点：";
-  var CFG = {
-    suggest: {label:"建议内容", text:true,  ph:"请写下你的建议……"},
-    demand:  {label:"需求描述", text:true,  ph:"按固定格式逐项填写：为什么这么想 / 用于何处 / 解决什么痛点", tpl:DEMAND_TPL},
-    biz:     {label:"商务联系方式", text:false, ph:"请留下有效手机号（11 位）"}
-  };
-  document.querySelectorAll('input[name="fb-category"]').forEach(function(rd){
-    rd.addEventListener("change", function(){
-      var c = CFG[rd.value];
-      labelEl.textContent = c.label;
-      if(c.text){
+      function showErr(msg) {
+        errEl.textContent = msg;
+        errEl.style.display = "block";
+        tipEl.style.display = "none";
+      }
+      function clearErr() {errEl.style.display = "none";}
+      function resetBtn() {submitBtn.disabled = false; submitBtn.textContent = "提交";}
+      // 切 Tab 时把反馈表单全部置空并恢复默认选项
+      function resetFeedback() {
+        nameEl.value = "";
+        textEl.value = "";
+        phoneEl.value = "";
+        emailEl.value = "";
+        wechatEl.value = "";
+        var ins = document.querySelector('input[name="fb-identity"][value="insider"]');
+        if (ins) ins.checked = true;
+        var sug = document.querySelector('input[name="fb-category"][value="suggest"]');
+        if (sug) sug.checked = true;
+        labelEl.textContent = CFG.suggest.label;
         textEl.style.display = "block";
         phoneEl.style.display = "none";
         emailEl.style.display = "none";
         wechatEl.style.display = "none";
-        textEl.placeholder = c.ph;
-        if(c.tpl){
-          // 需求：固定格式模板
-          if(!textEl.value.trim()){ textEl.value = c.tpl; }
-        }else{
-          // 建议：留空，不带需求模板
-          textEl.value = "";
+        textEl.placeholder = CFG.suggest.ph;
+        errEl.style.display = "none";
+        tipEl.style.display = "none";
+        tipEl.classList.remove("warn");
+        resetBtn();
+      }
+
+      // ===== 合规校验：违规字眼（脏话/辱骂）+ 不合法字符 =====
+      var BAD_WORDS = [
+        "傻逼", "二逼", "草泥马", "脑残", "王八蛋", "混蛋", "婊子", "贱货", "贱人", "畜生",
+        "狗娘养", "他妈的", "他妈", "妈的", "去死", "死全家", "杀全家", "滚蛋", "操你", "草你",
+        "fuck", "shit", "bitch", "asshole", "fucking", "dumbass"
+      ];
+      // 控制字符 / 不可见非法字符（保留换行 \n、制表符 \t）
+      var ILLEGAL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
+      function findBadWord(v) {
+        var lv = v.toLowerCase();
+        for (var i = 0; i < BAD_WORDS.length; i++) {
+          if (lv.indexOf(BAD_WORDS[i].toLowerCase()) >= 0) return BAD_WORDS[i];
         }
-      }else{
-        textEl.style.display = "none";
-        phoneEl.style.display = "block";
-        emailEl.style.display = "block";
-        wechatEl.style.display = "block";
-        phoneEl.placeholder = c.ph;
+        return null;
       }
-      clearErr();
-    });
-  });
-
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    clearErr();
-    var idv = identity();
-    var cat = category();
-    var name = nameEl.value.trim();
-    if(!name){ showErr(idv === "insider" ? "请输入真实姓名" : "请输入姓氏"); return; }
-    var nameBad = validateText(name);
-    if(nameBad){ showErr("姓名/姓氏" + nameBad.replace("内容包含","包含")); return; }
-
-    var content = "";
-    var phone = "";
-    var mail = "";
-    var wechat = "";
-    if(cat === "biz"){
-      phone = phoneEl.value.trim();
-      mail = emailEl.value.trim();
-      wechat = wechatEl.value.trim();
-      if(!phone && !mail && !wechat){ showErr("请至少填写一项联系方式（电话 / 邮箱 / 微信）"); return; }
-      if(phone && !/^1[3-9]\d{9}$/.test(phone)){ showErr("请填写有效的 11 位手机号"); return; }
-      if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ showErr("请填写有效的联系邮箱"); return; }
-      if(wechat && !/^[A-Za-z0-9][A-Za-z0-9_-]{5,19}$/.test(wechat) && !/^1[3-9]\d{9}$/.test(wechat)){ showErr("请填写有效的微信号（字母/数字开头，6-20 位字母/数字/下划线/减号；可与手机同号）"); return; }
-    }else{
-      content = textEl.value.trim();
-      if(!content){ showErr("请填写内容"); return; }
-      var cBad = validateText(content);
-      if(cBad){ showErr(cBad); return; }
-      if(cat === "demand"){
-        var dBad = checkDemand(content);
-        if(dBad){ showErr(dBad); return; }
+      // 返回校验提示文案，通过返回 null
+      function validateText(v) {
+        if (ILLEGAL_RE.test(v)) return "包含不合法字符（控制字符/乱码），请删除后再提交";
+        var bad = findBadWord(v);
+        if (bad) return "内容包含违规字眼，请文明表达后再提交";
+        return null;
       }
-    }
-
-    var catText = cat === "suggest" ? "建议" : cat === "demand" ? "需求" : "商务合作";
-    var idText = idv === "insider" ? "自己人" : "不认识";
-    var lines = [
-      "身份：" + idText,
-      (idv === "insider" ? "姓名：" : "姓氏：") + name,
-      "类型：" + catText
-    ];
-    if(phone) lines.push("联系电话：" + phone);
-    if(mail) lines.push("联系邮箱：" + mail);
-    if(wechat) lines.push("微信号：" + wechat);
-    if(content) lines.push("内容：\n" + content);
-
-    // 填隐藏字段：标题=类型 / 正文 / 姓名；收件人由服务端固定
-    hSubject.value = catText;
-    hText.value = lines.join("\n");
-    hName.value = (idv === "insider" ? "姓名：" : "姓氏：") + name;
-
-    // 只提交服务端需要的字段，不带 to、不带 x-api-key
-    var payload = {
-      subject: hSubject.value,
-      text: hText.value,
-      name: hName.value
-    };
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "提交中…";
-    tipEl.classList.remove("warn");
-    tipEl.style.display = "none";
-
-    fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(payload)
-    }).then(function(resp){
-      return resp.json().catch(function(){ return {}; }).then(function(j){ return {status: resp.status, ok: resp.ok, json: j}; });
-    }).then(function(r){
-      if(r.ok){
-        tipEl.textContent = "已提交成功";
-        tipEl.style.display = "block";
-        goHome();
-      }else if(r.status === 429){
-        showErr("今日提交次数已达上限，请明天再试");
-        resetBtn();
-      }else if(r.status === 403){
-        showErr("当前访问域名未在允许列表，接口拒绝访问");
-        resetBtn();
-      }else if(r.status === 400){
-        showErr((r.json && r.json.msg) ? r.json.msg : "提交内容不合法，请检查后重试");
-        resetBtn();
-      }else{
-        showErr((r.json && r.json.msg) ? r.json.msg : "发送失败，请稍后重试");
-        resetBtn();
+      // 需求固定格式：三段必须齐全且每段冒号后有内容
+      function checkDemand(v) {
+        var need = ["为什么这么想：", "用于何处：", "解决什么痛点："];
+        var lines = v.split("\n");
+        for (var i = 0; i < need.length; i++) {
+          var lab = need[i];
+          var line = lines.filter(function (l) {return l.indexOf(lab) === 0;})[0];
+          if (!line) return "请按固定格式填写，包含：为什么这么想、用于何处、解决什么痛点";
+          if (!line.slice(lab.length).trim()) return "请在「" + lab + "」后补充具体内容";
+        }
+        return null;
       }
-    }).catch(function(err){
-      showErr("请求异常：" + (err && err.message ? err.message : "网络错误"));
-      resetBtn();
-    });
-  });
-
-  // 任意 Tab 切换时，重置反馈表单
-  document.querySelectorAll('.tab-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){ resetFeedback(); });
-  });
-})();
-
-
-// ===== market（金价 / 汇率 / 股指，公开接口 + 静态快照兜底）=====
-(function(){
-  var OZ = 31.1034768;
-  var GOLD_API = "https://api.gold-api.com/price/XAU";
-  var FX_API = "https://www.floatrates.com/daily/usd.json";
-  var TENCENT_API = "https://qt.gtimg.cn/q=";
-  // 接口不可用时的静态快照（2026-12-11/13）
-  var SNAP = {
-    gold: 3731.42, goldTime: "2026-12-13 最近报价",
-    cny: 6.6812, eur: 0.92547, gbp: 0.77298, jpy: 161.33, fxDate: "2026-12-11"
-  };
-  var el = function(id){ return document.getElementById(id); };
-  var state = { busy:false, loaded:false };
-
-  function fmt(n, d){ if(!isFinite(n)) return "--"; return n.toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d}); }
-
-  function render(goldUsdOz, fx, source, fxDate, goldTime){
-    var cny = fx.cny, eur = fx.eur, gbp = fx.gbp, jpy = fx.jpy;
-    var cnyPerGram = goldUsdOz * cny / OZ;
-    el("mk-intl").textContent = "$" + fmt(goldUsdOz, 2);
-    el("mk-intl-g").textContent = "约 " + fmt(goldUsdOz / OZ, 2) + " 美元/克";
-    el("mk-cny").textContent = "¥" + fmt(cnyPerGram, 2);
-    el("mk-cny-oz").textContent = "现货黄金折算 · 非品牌金店零售金价";
-    el("mk-usdcny").textContent = "1 USD = " + fmt(cny, 4);
-    el("mk-usdcny-d").textContent = "人民币 · " + fxDate;
-    el("mk-eurusd").textContent = "1 EUR = " + fmt(1 / eur, 4);
-    el("mk-eurusd-d").textContent = "美元 · " + fxDate;
-    el("mk-gbpusd").textContent = "1 GBP = " + fmt(1 / gbp, 4);
-    el("mk-gbpusd-d").textContent = "美元 · " + fxDate;
-    el("mk-usdjpy").textContent = "1 USD = " + fmt(jpy, 2);
-    el("mk-usdjpy-d").textContent = "日元 · " + fxDate;
-    el("mk-status").textContent = source === "live"
-      ? ("报价来源：公开行情接口 · 金价更新：" + goldTime + " · 汇率日期：" + fxDate + "（非交易所逐笔实时，仅供参考）")
-      : "当前接口暂不可用，展示静态快照数据，仅供参考。";
-  }
-
-  function useSnap(){
-    render(SNAP.gold, {cny:SNAP.cny, eur:SNAP.eur, gbp:SNAP.gbp, jpy:SNAP.jpy}, "snap", SNAP.fxDate, SNAP.goldTime);
-  }
-
-  // ===== 主要股市指数（腾讯行情，GBK 解码）=====
-  var INDEX_CFG = [
-    {sym:"s_usIXIC",  name:"纳斯达克", region:"美国",     snap:{pt:23587.96, chg:253.62,  pct:1.09}},
-    {sym:"s_usINX",   name:"标普500",  region:"美国",     snap:{pt:7066.17,  chg:19.60,   pct:0.28}},
-    {sym:"s_usDJI",   name:"道琼斯",   region:"美国",     snap:{pt:48993.88, chg:-154.71, pct:-0.31}},
-    {sym:"s_sh000001",name:"上证指数", region:"中国",     snap:{pt:3629.10,  chg:-23.61,  pct:-0.65}},
-    {sym:"s_sz399001",name:"深证成指", region:"中国",     snap:{pt:10684.36, chg:-110.74, pct:-1.03}},
-    {sym:"gzHSI",     name:"恒生指数", region:"中国·香港", snap:{pt:22227.41, chg:-197.02, pct:-0.88}},
-    {sym:"gzN225",    name:"日经225",  region:"日本",     snap:{pt:57564.39, chg:-2249.65,pct:-3.76}},
-    {sym:"gzKS11",    name:"KOSPI",   region:"韩国",     snap:{pt:5064.32,  chg:-286.77, pct:-5.36}}
-  ];
-
-  function parseQuotes(text){
-    var out = {}, re = /v_([^=]+)="([^"]*)"/g, m;
-    while((m = re.exec(text))){ out[m[1]] = m[2].split("~"); }
-    return out;
-  }
-
-  var stockBox = el("mk-stocks");
-  var stockCards = INDEX_CFG.map(function(c){
-    var box = document.createElement("div");
-    box.className = "mk-stock";
-    box.innerHTML = '<div class="mk-stock-top"><span class="mk-stock-name">' + c.name + '</span><span class="mk-stock-region">' + c.region + '</span></div>'
-      + '<div class="mk-stock-pt"></div><div class="mk-stock-chg"></div>';
-    stockBox.appendChild(box);
-    return {
-      cfg: c,
-      pt: box.querySelector(".mk-stock-pt"),
-      chg: box.querySelector(".mk-stock-chg")
-    };
-  });
-
-  function renderStocks(list){
-    stockCards.forEach(function(it, i){
-      var d = list[i];
-      var up = d.chg >= 0;
-      var cls = up ? "mk-up" : "mk-down";
-      it.pt.className = "mk-stock-pt " + cls;
-      it.chg.className = "mk-stock-chg " + cls;
-      it.pt.textContent = fmt(d.pt, 2);
-      var sign = up ? "+" : "";
-      it.chg.textContent = sign + fmt(d.chg, 2) + "  (" + sign + fmt(d.pct, 2) + "%)";
-    });
-  }
-
-  function loadStocks(){
-    var syms = INDEX_CFG.map(function(c){ return c.sym; });
-    fetch(TENCENT_API + syms.join(","))
-      .then(function(r){ return r.arrayBuffer(); })
-      .then(function(buf){ return new TextDecoder("gbk").decode(buf); })
-      .then(function(text){
-        var data = parseQuotes(text);
-        var list = INDEX_CFG.map(function(c){
-          var f = data[c.sym];
-          if(!f || f.length < 6) return c.snap;
-          return { pt: Number(f[3]), chg: Number(f[4]), pct: Number(f[5]) };
+      function goHome() {
+        setTimeout(function () {
+          tipEl.style.display = "none";
+          tipEl.classList.remove("warn");
+          resetBtn();
+          var first = document.querySelector('.tab-btn[data-tab="cycle"]');
+          if (first) first.click();
+        }, 3000);
+      }
+      // 身份切换：自己人填真实姓名，不认识填姓氏
+      document.querySelectorAll('input[name="fb-identity"]').forEach(function (rd) {
+        rd.addEventListener("change", function () {
+          nameEl.placeholder = rd.value === "insider" ? "请输入真实姓名" : "请输入姓氏";
         });
-        renderStocks(list);
-      })
-      .catch(function(){ renderStocks(INDEX_CFG.map(function(c){ return c.snap; })); });
-  }
+      });
 
-  function load(){
-    if(state.busy) return;
-    state.busy = true;
-    var btn = el("mk-refresh");
-    btn.disabled = true;
-    Promise.all([
-      fetch(GOLD_API).then(function(r){ return r.json(); }),
-      fetch(FX_API).then(function(r){ return r.json(); })
-    ]).then(function(arr){
-      var g = arr[0], f = arr[1];
-      var gold = Number(g.price);
-      var fx = {
-        cny: Number(f.cny.rate), eur: Number(f.eur.rate),
-        gbp: Number(f.gbp.rate), jpy: Number(f.jpy.rate)
+      // 类型切换：建议/需求 → 多行文本；商务合作 → 手机号
+      var DEMAND_TPL = "为什么这么想：\n用于何处：\n解决什么痛点：";
+      var CFG = {
+        suggest: {label: "建议内容", text: true, ph: "请写下你的建议……"},
+        demand: {label: "需求描述", text: true, ph: "按固定格式逐项填写：为什么这么想 / 用于何处 / 解决什么痛点", tpl: DEMAND_TPL},
+        biz: {label: "商务联系方式", text: false, ph: "请留下有效手机号（11 位）"}
       };
-      render(gold, fx, "live", f.cny.date || "", g.updatedAtReadable || "");
-      state.loaded = true;
-    }).catch(function(){ useSnap(); })
-      .finally(function(){ state.busy = false; btn.disabled = false; });
-    loadStocks();
-  }
+      document.querySelectorAll('input[name="fb-category"]').forEach(function (rd) {
+        rd.addEventListener("change", function () {
+          var c = CFG[rd.value];
+          labelEl.textContent = c.label;
+          if (c.text) {
+            textEl.style.display = "block";
+            phoneEl.style.display = "none";
+            emailEl.style.display = "none";
+            wechatEl.style.display = "none";
+            textEl.placeholder = c.ph;
+            if (c.tpl) {
+              // 需求：固定格式模板
+              if (!textEl.value.trim()) {textEl.value = c.tpl;}
+            } else {
+              // 建议：留空，不带需求模板
+              textEl.value = "";
+            }
+          } else {
+            textEl.style.display = "none";
+            phoneEl.style.display = "block";
+            emailEl.style.display = "block";
+            wechatEl.style.display = "block";
+            phoneEl.placeholder = c.ph;
+          }
+          clearErr();
+        });
+      });
 
-  el("mk-refresh").addEventListener("click", load);
-  var tab = document.querySelector('.tab-btn[data-tab="market"]');
-  if(tab){ tab.addEventListener("click", function(){ if(!state.loaded) load(); }); }
-})();
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        clearErr();
+        var idv = identity();
+        var cat = category();
+        var name = nameEl.value.trim();
+        if (!name) {showErr(idv === "insider" ? "请输入真实姓名" : "请输入姓氏"); return;}
+        var nameBad = validateText(name);
+        if (nameBad) {showErr("姓名/姓氏" + nameBad.replace("内容包含", "包含")); return;}
 
-</script>
+        var content = "";
+        var phone = "";
+        var mail = "";
+        var wechat = "";
+        if (cat === "biz") {
+          phone = phoneEl.value.trim();
+          mail = emailEl.value.trim();
+          wechat = wechatEl.value.trim();
+          if (!phone && !mail && !wechat) {showErr("请至少填写一项联系方式（电话 / 邮箱 / 微信）"); return;}
+          if (phone && !/^1[3-9]\d{9}$/.test(phone)) {showErr("请填写有效的 11 位手机号"); return;}
+          if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {showErr("请填写有效的联系邮箱"); return;}
+          if (wechat && !/^[A-Za-z0-9][A-Za-z0-9_-]{5,19}$/.test(wechat) && !/^1[3-9]\d{9}$/.test(wechat)) {showErr("请填写有效的微信号（字母/数字开头，6-20 位字母/数字/下划线/减号；可与手机同号）"); return;}
+        } else {
+          content = textEl.value.trim();
+          if (!content) {showErr("请填写内容"); return;}
+          var cBad = validateText(content);
+          if (cBad) {showErr(cBad); return;}
+          if (cat === "demand") {
+            var dBad = checkDemand(content);
+            if (dBad) {showErr(dBad); return;}
+          }
+        }
 
-<script>
-(function(){
-  const btns = document.querySelectorAll('.tab-btn');
-  const panels = document.querySelectorAll('.panel');
-  btns.forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const t = btn.dataset.tab;
-      btns.forEach(b=>b.classList.toggle('active', b===btn));
-      panels.forEach(p=>p.classList.toggle('active', p.id==='panel-'+t));
-      setTimeout(()=>window.dispatchEvent(new Event('resize')), 60);
-    });
-  });
-})();
-</script>
+        var catText = cat === "suggest" ? "建议" : cat === "demand" ? "需求" : "商务合作";
+        var idText = idv === "insider" ? "自己人" : "不认识";
+        var lines = [
+          "身份：" + idText,
+          (idv === "insider" ? "姓名：" : "姓氏：") + name,
+          "类型：" + catText
+        ];
+        if (phone) lines.push("联系电话：" + phone);
+        if (mail) lines.push("联系邮箱：" + mail);
+        if (wechat) lines.push("微信号：" + wechat);
+        if (content) lines.push("内容：\n" + content);
+
+        // 填隐藏字段：标题=类型 / 正文 / 姓名；收件人由服务端固定
+        hSubject.value = catText;
+        hText.value = lines.join("\n");
+        hName.value = (idv === "insider" ? "姓名：" : "姓氏：") + name;
+
+        // 只提交服务端需要的字段，不带 to、不带 x-api-key
+        var payload = {
+          subject: hSubject.value,
+          text: hText.value,
+          name: hName.value
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "提交中…";
+        tipEl.classList.remove("warn");
+        tipEl.style.display = "none";
+
+        fetch(API_URL, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payload)
+        }).then(function (resp) {
+          return resp.json().catch(function () {return {};}).then(function (j) {return {status: resp.status, ok: resp.ok, json: j};});
+        }).then(function (r) {
+          if (r.ok) {
+            tipEl.textContent = "已提交成功";
+            tipEl.style.display = "block";
+            goHome();
+          } else if (r.status === 429) {
+            showErr("今日提交次数已达上限，请明天再试");
+            resetBtn();
+          } else if (r.status === 403) {
+            showErr("当前访问域名未在允许列表，接口拒绝访问");
+            resetBtn();
+          } else if (r.status === 400) {
+            showErr((r.json && r.json.msg) ? r.json.msg : "提交内容不合法，请检查后重试");
+            resetBtn();
+          } else {
+            showErr((r.json && r.json.msg) ? r.json.msg : "发送失败，请稍后重试");
+            resetBtn();
+          }
+        }).catch(function (err) {
+          showErr("请求异常：" + (err && err.message ? err.message : "网络错误"));
+          resetBtn();
+        });
+      });
+
+      // 任意 Tab 切换时，重置反馈表单
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {resetFeedback();});
+      });
+    })();
+
+
+    // ===== market（金价 / 汇率 / 股指，公开接口 + 静态快照兜底）=====
+    (function () {
+      var OZ = 31.1034768;
+      var GOLD_API = "https://api.gold-api.com/price/XAU";
+      var FX_API = "https://www.floatrates.com/daily/usd.json";
+      var TENCENT_API = "https://qt.gtimg.cn/q=";
+      // 接口不可用时的静态快照（2026-12-11/13）
+      var SNAP = {
+        gold: 3731.42, goldTime: "2026-12-13 最近报价",
+        cny: 6.6812, eur: 0.92547, gbp: 0.77298, jpy: 161.33, fxDate: "2026-12-11"
+      };
+      var el = function (id) {return document.getElementById(id);};
+      var state = {busy: false, loaded: false};
+
+      function fmt(n, d) {if (!isFinite(n)) return "--"; return n.toLocaleString("zh-CN", {minimumFractionDigits: d, maximumFractionDigits: d});}
+
+      function render(goldUsdOz, fx, source, fxDate, goldTime) {
+        var cny = fx.cny, eur = fx.eur, gbp = fx.gbp, jpy = fx.jpy;
+        var cnyPerGram = goldUsdOz * cny / OZ;
+        el("mk-intl").textContent = "$" + fmt(goldUsdOz, 2);
+        el("mk-intl-g").textContent = "约 " + fmt(goldUsdOz / OZ, 2) + " 美元/克";
+        el("mk-cny").textContent = "¥" + fmt(cnyPerGram, 2);
+        el("mk-cny-oz").textContent = "现货黄金折算 · 非品牌金店零售金价";
+        el("mk-usdcny").textContent = "1 USD = " + fmt(cny, 4);
+        el("mk-usdcny-d").textContent = "人民币 · " + fxDate;
+        el("mk-eurusd").textContent = "1 EUR = " + fmt(1 / eur, 4);
+        el("mk-eurusd-d").textContent = "美元 · " + fxDate;
+        el("mk-gbpusd").textContent = "1 GBP = " + fmt(1 / gbp, 4);
+        el("mk-gbpusd-d").textContent = "美元 · " + fxDate;
+        el("mk-usdjpy").textContent = "1 USD = " + fmt(jpy, 2);
+        el("mk-usdjpy-d").textContent = "日元 · " + fxDate;
+        el("mk-status").textContent = source === "live"
+          ? ("报价来源：公开行情接口 · 金价更新：" + goldTime + " · 汇率日期：" + fxDate + "（非交易所逐笔实时，仅供参考）")
+          : "当前接口暂不可用，展示静态快照数据，仅供参考。";
+      }
+
+      function useSnap() {
+        render(SNAP.gold, {cny: SNAP.cny, eur: SNAP.eur, gbp: SNAP.gbp, jpy: SNAP.jpy}, "snap", SNAP.fxDate, SNAP.goldTime);
+      }
+
+      // ===== 主要股市指数（腾讯行情，GBK 解码）=====
+      var INDEX_CFG = [
+        {sym: "s_usIXIC", name: "纳斯达克", region: "美国", snap: {pt: 23587.96, chg: 253.62, pct: 1.09}},
+        {sym: "s_usINX", name: "标普500", region: "美国", snap: {pt: 7066.17, chg: 19.60, pct: 0.28}},
+        {sym: "s_usDJI", name: "道琼斯", region: "美国", snap: {pt: 48993.88, chg: -154.71, pct: -0.31}},
+        {sym: "s_sh000001", name: "上证指数", region: "中国", snap: {pt: 3629.10, chg: -23.61, pct: -0.65}},
+        {sym: "s_sz399001", name: "深证成指", region: "中国", snap: {pt: 10684.36, chg: -110.74, pct: -1.03}},
+        {sym: "gzHSI", name: "恒生指数", region: "中国·香港", snap: {pt: 22227.41, chg: -197.02, pct: -0.88}},
+        {sym: "gzN225", name: "日经225", region: "日本", snap: {pt: 57564.39, chg: -2249.65, pct: -3.76}},
+        {sym: "gzKS11", name: "KOSPI", region: "韩国", snap: {pt: 5064.32, chg: -286.77, pct: -5.36}}
+      ];
+
+      function parseQuotes(text) {
+        var out = {}, re = /v_([^=]+)="([^"]*)"/g, m;
+        while ((m = re.exec(text))) {out[m[1]] = m[2].split("~");}
+        return out;
+      }
+
+      var stockBox = el("mk-stocks");
+      var stockCards = INDEX_CFG.map(function (c) {
+        var box = document.createElement("div");
+        box.className = "mk-stock";
+        box.innerHTML = '<div class="mk-stock-top"><span class="mk-stock-name">' + c.name + '</span><span class="mk-stock-region">' + c.region + '</span></div>'
+          + '<div class="mk-stock-pt"></div><div class="mk-stock-chg"></div>';
+        stockBox.appendChild(box);
+        return {
+          cfg: c,
+          pt: box.querySelector(".mk-stock-pt"),
+          chg: box.querySelector(".mk-stock-chg")
+        };
+      });
+
+      function renderStocks(list) {
+        stockCards.forEach(function (it, i) {
+          var d = list[i];
+          var up = d.chg >= 0;
+          var cls = up ? "mk-up" : "mk-down";
+          it.pt.className = "mk-stock-pt " + cls;
+          it.chg.className = "mk-stock-chg " + cls;
+          it.pt.textContent = fmt(d.pt, 2);
+          var sign = up ? "+" : "";
+          it.chg.textContent = sign + fmt(d.chg, 2) + "  (" + sign + fmt(d.pct, 2) + "%)";
+        });
+      }
+
+      function loadStocks() {
+        var syms = INDEX_CFG.map(function (c) {return c.sym;});
+        fetch(TENCENT_API + syms.join(","))
+          .then(function (r) {return r.arrayBuffer();})
+          .then(function (buf) {return new TextDecoder("gbk").decode(buf);})
+          .then(function (text) {
+            var data = parseQuotes(text);
+            var list = INDEX_CFG.map(function (c) {
+              var f = data[c.sym];
+              if (!f || f.length < 6) return c.snap;
+              return {pt: Number(f[3]), chg: Number(f[4]), pct: Number(f[5])};
+            });
+            renderStocks(list);
+          })
+          .catch(function () {renderStocks(INDEX_CFG.map(function (c) {return c.snap;}));});
+      }
+
+      function load() {
+        if (state.busy) return;
+        state.busy = true;
+        var btn = el("mk-refresh");
+        btn.disabled = true;
+        Promise.all([
+          fetch(GOLD_API).then(function (r) {return r.json();}),
+          fetch(FX_API).then(function (r) {return r.json();})
+        ]).then(function (arr) {
+          var g = arr[0], f = arr[1];
+          var gold = Number(g.price);
+          var fx = {
+            cny: Number(f.cny.rate), eur: Number(f.eur.rate),
+            gbp: Number(f.gbp.rate), jpy: Number(f.jpy.rate)
+          };
+          render(gold, fx, "live", f.cny.date || "", g.updatedAtReadable || "");
+          state.loaded = true;
+        }).catch(function () {useSnap();})
+          .finally(function () {state.busy = false; btn.disabled = false;});
+        loadStocks();
+      }
+
+      el("mk-refresh").addEventListener("click", load);
+      var tab = document.querySelector('.tab-btn[data-tab="market"]');
+      if (tab) {tab.addEventListener("click", function () {if (!state.loaded) load();});}
+    })();
+
+  </script>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tab;
+          btns.forEach(b => b.classList.toggle('active', b === btn));
+          panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + t));
+          setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+        });
+      });
+    })();
+  </script>
 </body>
+
 </html>
